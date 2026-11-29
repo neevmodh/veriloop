@@ -100,7 +100,7 @@ def run_veriloop(client, problem: Problem, work: Path, max_repairs: int = 4, n_t
         rec.final_tb = tb.source
         held = get_mutants(problem, 2, n_heldout, work / "mutants")
         sc = score_testbench(problem, tb.source, work / "final", held)
-        rec.score = sc.as_dict()
+        rec.score = sc.as_dict(full=True)
         if rec.status == "ok" and not sc.golden_pass:
             rec.status = "golden_failed"
     except (AgnesError, SpecError, RtlError, ValueError) as e:
@@ -123,7 +123,7 @@ def run_baseline(client, problem: Problem, work: Path, n_heldout: int = 60, prog
         rec.final_tb = src
         held = get_mutants(problem, 2, n_heldout, work / "mutants")
         sc = score_testbench(problem, src, work / "final", held)
-        rec.score = sc.as_dict()
+        rec.score = sc.as_dict(full=True)
         rec.status = "ok" if sc.golden_pass else "golden_failed"
     except (AgnesError, RtlError, ValueError) as e:
         rec.status, rec.error = "error", f"{type(e).__name__}: {e}"

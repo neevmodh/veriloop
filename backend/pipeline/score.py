@@ -40,9 +40,10 @@ class Score:
     note: str = ""
     per_mutant: list[dict] = field(default_factory=list)
 
-    def as_dict(self) -> dict:
+    def as_dict(self, full: bool = False) -> dict:
         d = asdict(self)
-        d.pop("per_mutant")
+        if not full:
+            d.pop("per_mutant")
         return d
 
 
