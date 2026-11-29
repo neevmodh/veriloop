@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+openai
+cocotb>=2.0
+python-dotenv
+pydantic
+
+[dev]
+pytest
+httpx
