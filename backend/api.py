@@ -152,7 +152,7 @@ def run(rid: str):
         rec["diffs"] = _diffs(rec["attempts"])
         reqs = (rec.get("plan") or {}).get("requirements", [])
         for q in reqs:
-            q["tests"] = [t["name"] for t in tests if t["req"] == q["id"]]
+            q["tests"] = [t["name"] for t in tests if q["id"] in t["reqs"]]
     r.pop("rtl", None)
     return r
 

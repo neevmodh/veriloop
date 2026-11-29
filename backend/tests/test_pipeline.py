@@ -81,3 +81,9 @@ def test_gives_up_with_golden_failed_when_never_fixed(tmp_path):
     c = Scripted({"generate_tb": [BROKEN], "repair_golden": [BROKEN] * 5})
     rec = run_veriloop(c, Problem.load(PROB), tmp_path, max_repairs=2, n_train=10, n_heldout=10, progress=lambda *_: None)
     assert rec.status == "golden_failed"
+
+
+def test_multi_tag_test_names_cover_all_requirements():
+    from backend.export import req_tags
+    assert req_tags("test_R2_R3_fill_and_overflow") == ["R2", "R3"]
+    assert req_tags("test_R10_x") == ["R10"] and req_tags("test_random_vs_model") == []

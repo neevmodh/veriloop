@@ -5,6 +5,8 @@ import ast
 import re
 from dataclasses import dataclass
 
+from backend.export import req_tags
+
 from .common import extract_python, prompt
 from .spec_extract import Plan
 
@@ -28,7 +30,7 @@ def lint_testbench(src: str, plan: Plan) -> list[str]:
         problems.append("no @cocotb.test() functions found")
     if re.search(r"cocotb\.fork|units\s*=|\byield\b", src):
         problems.append("uses cocotb 1.x API (fork/units=/yield)")
-    covered = {m.group(1) for t in tests if (m := re.match(r"test_(R\d+)", t))}
+    covered = {r for t in tests for r in req_tags(t)}
     missing = [r.id for r in plan.requirements if r.id not in covered]
     if missing:
         problems.append("no test tagged for requirements: " + ", ".join(missing))
