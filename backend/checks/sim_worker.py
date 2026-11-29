@@ -46,7 +46,7 @@ def main() -> int:
             test_dir=a.tb_dir,
             build_dir=build,
             seed=a.seed,
-            results_xml="results.xml",
+            results_xml=str((build / "results.xml").resolve()),
             waves=a.waves,
         )
         root = ET.parse(xml_path).getroot()

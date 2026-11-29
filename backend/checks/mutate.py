@@ -24,6 +24,7 @@ class Mutant:
     mode: str
     description: str
     path: Path
+    wire: str | None = None
     distinguishable: bool | None = None  # None = not checked / inconclusive
 
 
@@ -61,7 +62,7 @@ def generate_mutants(rtl: Path, top: str, workdir: Path, n: int = 40, seed: int 
         mode = re.search(r"-mode (\S+)", line)
         wire = re.search(r"-wire (\S+)", line)
         desc = f"{mode.group(1) if mode else '?'}" + (f" on {wire.group(1)}" if wire else "")
-        mutants.append(Mutant(id=i, mode=mode.group(1) if mode else "?", description=desc, path=out))
+        mutants.append(Mutant(id=i, mode=mode.group(1) if mode else "?", description=desc, path=out, wire=wire.group(1) if wire else None))
     return mutants
 
 

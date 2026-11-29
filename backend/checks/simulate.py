@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -40,7 +41,8 @@ def run_testbench(dut: Path, top: str, tb_dir: Path, module: str, workdir: Path,
         "--out", str(out.resolve()), "--seed", str(seed),
     ] + (["--waves"] if waves else [])
     try:
-        subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=Path(__file__).resolve().parents[2])
+        env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST")}  # cocotb changes behaviour under pytest
+        subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=Path(__file__).resolve().parents[2], env=env)
     except subprocess.TimeoutExpired:
         return SimResult(compiled=True, timed_out=True, error=f"simulation exceeded {timeout}s (possible hang)")
     if not out.exists():
@@ -74,7 +76,7 @@ def mutation_score(mutants, top: str, tb_dir: Path, module: str, workdir: Path, 
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         results = list(ex.map(one, mutants))
     for m, r in results:
-        entry = {"id": m.id, "mode": m.mode, "description": m.description, "distinguishable": m.distinguishable}
+        entry = {"id": m.id, "mode": m.mode, "wire": m.wire, "description": m.description, "distinguishable": m.distinguishable}
         if m.distinguishable is False:
             rep.equivalent_within_bound += 1
             entry["status"] = "equivalent_within_bound"
