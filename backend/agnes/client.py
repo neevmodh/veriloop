@@ -91,8 +91,16 @@ class AgnesClient:
         key = self._key(messages, temperature)
         cache_file = CACHE_DIR / f"{key}.json"
         if self.use_cache and cache_file.exists():
+            # A replay still counts as a logical call with its original token usage, so per-run cost
+            # reflects what a cold run would spend (only wall-clock `seconds` is not replayed).
+            hit = json.loads(cache_file.read_text())
+            u = hit.get("usage", {})
+            self.ledger.calls += 1
             self.ledger.cache_hits += 1
-            return json.loads(cache_file.read_text())["text"]
+            self.ledger.prompt_tokens += u.get("prompt", 0)
+            self.ledger.completion_tokens += u.get("completion", 0)
+            self.ledger.reasoning_tokens += u.get("reasoning", 0)
+            return hit["text"]
 
         sdk = self._sdk()
         last_err: Exception | None = None
@@ -111,11 +119,14 @@ class AgnesClient:
                 usage = getattr(resp, "usage", None)
                 self.ledger.calls += 1
                 self.ledger.seconds += time.monotonic() - started
+                used = {"prompt": 0, "completion": 0, "reasoning": 0}
                 if usage:
-                    self.ledger.prompt_tokens += usage.prompt_tokens or 0
-                    self.ledger.completion_tokens += usage.completion_tokens or 0
                     d = getattr(usage, "completion_tokens_details", None)
-                    self.ledger.reasoning_tokens += (getattr(d, "reasoning_tokens", 0) or 0) if d else 0
+                    used = {"prompt": usage.prompt_tokens or 0, "completion": usage.completion_tokens or 0,
+                            "reasoning": (getattr(d, "reasoning_tokens", 0) or 0) if d else 0}
+                    self.ledger.prompt_tokens += used["prompt"]
+                    self.ledger.completion_tokens += used["completion"]
+                    self.ledger.reasoning_tokens += used["reasoning"]
                 if choice.finish_reason == "length":
                     # Reasoning models spend tokens thinking; a cut-off reply would be a truncated code block.
                     self.ledger.truncated += 1
@@ -129,7 +140,7 @@ class AgnesClient:
                 self.ledger.events.append({"tag": tag, "attempt": attempt, "ok": True})
                 if self.use_cache:
                     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-                    cache_file.write_text(json.dumps({"text": text}))
+                    cache_file.write_text(json.dumps({"text": text, "usage": used}))
                 return text
             except RateLimitError as e:
                 last_err = e

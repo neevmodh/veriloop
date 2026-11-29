@@ -53,7 +53,8 @@ def test_cache_hit_skips_api(monkeypatch, tmp_path):
     m = [{"role": "user", "content": "same"}]
     assert c.chat(m) == "first"
     assert c.chat(m) == "first"
-    assert c.ledger.cache_hits == 1 and c.ledger.calls == 1
+    # a cache replay is still a logical call, billed with its original token usage
+    assert c.ledger.cache_hits == 1 and c.ledger.calls == 2 and c.ledger.prompt_tokens == 20
 
 
 def test_missing_key_is_clear(monkeypatch, tmp_path):

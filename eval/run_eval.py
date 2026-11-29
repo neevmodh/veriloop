@@ -50,6 +50,7 @@ def main() -> int:
     ap.add_argument("--max-repairs", type=int, default=4)
     ap.add_argument("--price-in", type=float, default=DEFAULT_PRICE[0])
     ap.add_argument("--price-out", type=float, default=DEFAULT_PRICE[1])
+    ap.add_argument("--no-cache", action="store_true", help="bypass the Agnes response cache (fresh calls; use for cost/latency numbers)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
 
@@ -65,7 +66,7 @@ def main() -> int:
             if system == "ref":
                 rec = run_ref(prob, work, a.n_heldout)
             else:
-                client = AgnesClient()
+                client = AgnesClient(use_cache=not a.no_cache)
                 if system == "baseline":
                     rec = run_baseline(client, prob, work, n_heldout=a.n_heldout)
                 else:
