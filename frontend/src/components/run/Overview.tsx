@@ -38,7 +38,7 @@ export function Overview({ run }: { run: Run }) {
         <CardHeader title="Evidence" hint="Measured by independent tools, never by the model" />
         <CardBody className="space-y-6">
           <div className="grid gap-6 sm:grid-cols-2">
-            <Ring value={sc.golden_pass ? sc.kill_rate : 0} label="Held-out bugs caught" sub={sc.golden_pass ? `${sc.killed} of ${sc.distinguishable} observable bugs the model never saw` : "Not meaningful: the testbench fails the correct design"} />
+            <Ring value={sc.golden_pass ? sc.kill_rate : 0} label={run.kind === "audit" ? "Bugs caught" : "Held-out bugs caught"} sub={sc.golden_pass ? (run.kind === "audit" ? `${sc.killed} of ${sc.distinguishable} observable bugs injected into your RTL` : `${sc.killed} of ${sc.distinguishable} observable bugs the model never saw`) : "Not meaningful: the testbench fails the correct design"} />
             <div className="grid grid-cols-2 gap-3">
               <Stat tone={sc.golden_pass ? "ok" : "bad"} k={sc.golden_pass ? "Passes" : "Fails"} v={`golden RTL, ${sc.golden_seeds_passed}/3 seeds`} />
               <Stat k={String(sc.equivalent)} v="equivalent bugs excluded" />

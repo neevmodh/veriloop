@@ -57,6 +57,7 @@ def replay(golden: Path, mutant: Path, top: str, ports: list[dict], steps: list[
 
 
 def _finish(stdout: str, ins, outs, clk, skip_first: bool, keep_last: int | None = None) -> dict | None:
+    widths = {p["name"]: p["width"] for p in list(ins) + list(outs)}
     rows = []
     for ln in stdout.splitlines():
         if not ln.startswith("S "):
@@ -79,7 +80,7 @@ def _finish(stdout: str, ins, outs, clk, skip_first: bool, keep_last: int | None
         rows = rows[-keep_last:]
     diff = [n for n in rows[-1]["gold"] if rows[-1]["gold"][n] != rows[-1]["bug"][n]]
     return {"steps": rows, "first_diff_step": first, "diff_outputs": diff, "clock": clk,
-            "inputs": [p["name"] for p in ins], "outputs": [p["name"] for p in outs]}
+            "inputs": [p["name"] for p in ins], "outputs": [p["name"] for p in outs], "widths": widths}
 
 
 def random_search(golden: Path, mutant: Path, top: str, ports: list[dict], workdir: Path, steps: int = 600, seed: int = 7) -> dict | None:

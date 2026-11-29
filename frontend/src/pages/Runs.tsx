@@ -17,7 +17,7 @@ export function RunsTable({ limit }: { limit?: number }) {
         <Link key={r.id} to={`/runs/${r.id}`} className="flex flex-wrap items-center gap-3 py-3 transition-colors hover:bg-raised/40 sm:px-2">
           <span className="min-w-40 flex-1 font-medium">{r.title}</span>
           <Badge tone={r.kind === "audit" ? "info" : "brand"}>{r.kind === "audit" ? "Audit" : "Generate"}</Badge>
-          <StatusBadge status={r.status} />
+          <StatusBadge status={r.status} kind={r.kind} />
           <span className="w-36 text-right text-xs text-muted">{r.mode === "agnes" ? r.model : r.mode === "deterministic" ? "no AI" : "offline"} · {ago(r.created)}</span>
         </Link>
       ))}

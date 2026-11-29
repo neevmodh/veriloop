@@ -1,6 +1,6 @@
 import type { Sig, Trace } from "@/lib/types";
 
-type Row = { label: string; values: (number | string)[]; kind: "in" | "gold" | "bug"; diff?: boolean[] };
+type Row = { label: string; values: (number | string)[]; kind: "in" | "gold" | "bug"; diff?: boolean[]; width?: number };
 
 const hex = (v: number | string) => (typeof v === "number" ? v.toString(16).toUpperCase() : String(v).toUpperCase());
 const isBit = (vals: (number | string)[]) => vals.every((v) => v === 0 || v === 1 || v === "x" || v === "z");
@@ -9,12 +9,12 @@ export function Waveform({ trace }: { trace: Trace }) {
   const steps = trace.steps;
   const col = (s: Sig[], name: string) => s.map((x) => x[name] ?? 0);
   const rows: Row[] = [];
-  for (const n of trace.inputs) rows.push({ label: n, values: col(steps.map((s) => s.in), n), kind: "in" });
+  for (const n of trace.inputs) rows.push({ label: n, values: col(steps.map((s) => s.in), n), kind: "in", width: trace.widths?.[n] });
   for (const n of trace.outputs) {
     const g = col(steps.map((s) => s.gold), n), b = col(steps.map((s) => s.bug), n);
     const diff = g.map((v, i) => v !== b[i]);
-    rows.push({ label: `${n}`, values: g, kind: "gold", diff });
-    rows.push({ label: `${n} (bug)`, values: b, kind: "bug", diff });
+    rows.push({ label: `${n}`, values: g, kind: "gold", diff, width: trace.widths?.[n] });
+    rows.push({ label: `${n} (bug)`, values: b, kind: "bug", diff, width: trace.widths?.[n] });
   }
   const labelW = 132, cw = 52, rh = 30, top = 26, pad = 6;
   const W = labelW + steps.length * cw + 12;
@@ -37,7 +37,7 @@ export function Waveform({ trace }: { trace: Trace }) {
         {rows.map((r, ri) => {
           const y0 = top + ri * (rh + pad);
           const hi = y0 + 5, lo = y0 + rh - 5;
-          const bit = isBit(r.values);
+          const bit = r.width != null ? r.width === 1 : isBit(r.values);
           return (
             <g key={ri}>
               <text x={labelW - 10} y={y0 + rh / 2 + 4} fontSize={11.5} fill={r.kind === "bug" ? "#fbbf24" : r.kind === "gold" ? "#34d399" : "#c7c7d4"} textAnchor="end" fontFamily="ui-monospace,monospace">

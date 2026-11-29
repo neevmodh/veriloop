@@ -38,7 +38,7 @@ export default function RunPage() {
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="text-2xl font-bold tracking-tight">{run.title}</h1>
-              <StatusBadge status={run.status} />
+              <StatusBadge status={run.status} kind={run.kind} />
               <Badge tone={audit ? "info" : "brand"}>{audit ? "Audit" : "Generate"}</Badge>
               <Badge>{run.mode === "agnes" ? `Agnes · ${run.model}` : run.mode === "offline-scripted" ? "offline scripted" : "no AI used"}</Badge>
             </div>

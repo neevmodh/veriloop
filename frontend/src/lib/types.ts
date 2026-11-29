@@ -4,7 +4,7 @@ export type Sig = Record<string, number | string>;
 export type TraceStep = { step: number; in: Sig; gold: Sig; bug: Sig };
 export type Trace = {
   steps: TraceStep[]; first_diff_step: number; diff_outputs: string[]; clock: string | null;
-  inputs: string[]; outputs: string[]; method?: string;
+  inputs: string[]; outputs: string[]; widths?: Record<string, number>; method?: string;
 };
 export type MutantStatus = "killed" | "survived" | "equivalent_within_bound" | "inconclusive" | "invalid_mutant";
 export type MutantRow = {
