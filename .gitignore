@@ -15,3 +15,4 @@ veriloop.db
 
 results/**/work/
 node_modules/
+*.egg-info/
