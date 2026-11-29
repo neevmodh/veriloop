@@ -79,7 +79,9 @@ class AgnesClient:
         if not self.api_key:
             raise AgnesError("AGNES_API_KEY is not set. Copy .env.example to .env and add your key.")
         if self._client is None:
-            self._client = OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=120, max_retries=0)
+            # Reasoning-model calls with a large token budget can legitimately run several minutes.
+            timeout = float(os.environ.get("AGNES_TIMEOUT", "360"))
+            self._client = OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=timeout, max_retries=0)
         return self._client
 
     def _key(self, messages: list[dict], temperature: float) -> str:
