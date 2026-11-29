@@ -9,7 +9,7 @@ const badge = cva("inline-flex items-center gap-1 rounded-full border px-2.5 py-
       warn: "border-warn/40 bg-warn-soft text-warn",
       bad: "border-bad/40 bg-bad-soft text-bad",
       info: "border-info/40 bg-info-soft text-info",
-      brand: "border-brand/40 bg-brand-soft text-[#ff8a8d]",
+      brand: "border-brand/40 bg-brand-soft text-brand",
     },
   },
   defaultVariants: { tone: "neutral" },

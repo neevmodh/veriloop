@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-const COLORS: Record<string, string> = { ref: "#9494a6", baseline: "#fbbf24", oneshot: "#818cf8", veriloop: "#ed2024" };
+const COLORS: Record<string, string> = { ref: "#566a60", baseline: "#b87a36", oneshot: "#6696a5", veriloop: "#265740" };
 const NAMES: Record<string, string> = { ref: "Human reference", baseline: "Agnes naive single-shot", oneshot: "Agnes + VeriLoop prompt (no feedback)", veriloop: "VeriLoop (full loop)" };
 
 export default function Benchmarks() {
@@ -27,7 +27,7 @@ export default function Benchmarks() {
 
   return (
     <div className="space-y-6">
-      <header>
+      <header className="work-heading">
         <h1 className="text-2xl font-bold tracking-tight">Benchmarks</h1>
         <p className="mt-1 max-w-3xl text-sm text-muted">Every system's testbench is graded by the same scorer: it must pass the correct design under 3 seeds, then is scored on held-out bugs the model was never shown. Failures count as 0.</p>
       </header>
@@ -43,12 +43,12 @@ export default function Benchmarks() {
               <div className="h-72">
                 <ResponsiveContainer>
                   <BarChart data={chart} margin={{ left: -16, right: 8 }}>
-                    <CartesianGrid stroke="#25252f" vertical={false} />
-                    <XAxis dataKey="problem" stroke="#9494a6" fontSize={12} tickLine={false} />
-                    <YAxis domain={[0, 100]} unit="%" stroke="#9494a6" fontSize={11} tickLine={false} axisLine={false} />
-                    <Tooltip contentStyle={{ background: "#16161d", border: "1px solid #34343f", borderRadius: 8, fontSize: 12 }} cursor={{ fill: "#ffffff08" }} formatter={(v: number, n: string) => [`${v}%`, NAMES[n] ?? n]} />
+                    <CartesianGrid stroke="#d2d8cc" vertical={false} />
+                    <XAxis dataKey="problem" stroke="#566a60" fontSize={12} tickLine={false} />
+                    <YAxis domain={[0, 100]} unit="%" stroke="#566a60" fontSize={11} tickLine={false} axisLine={false} />
+                    <Tooltip contentStyle={{ background: "#fffef7", border: "1px solid #bdc9bb", borderRadius: 8, fontSize: 12 }} cursor={{ fill: "#ffffff08" }} formatter={(v: number, n: string) => [`${v}%`, NAMES[n] ?? n]} />
                     <Legend formatter={(n: string) => NAMES[n] ?? n} wrapperStyle={{ fontSize: 12 }} />
-                    {systems.map((s) => <Bar key={s} dataKey={s} fill={COLORS[s] ?? "#818cf8"} radius={[4, 4, 0, 0]} />)}
+                    {systems.map((s) => <Bar key={s} dataKey={s} fill={COLORS[s] ?? "#6696a5"} radius={[4, 4, 0, 0]} />)}
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -59,7 +59,7 @@ export default function Benchmarks() {
             <CardBody className="overflow-x-auto">
               <table className="w-full text-sm"><thead><tr className="text-left text-xs text-muted"><th className="py-2 font-medium">System</th><th className="font-medium">Valid testbenches</th><th className="font-medium">Mean bug-catch (valid)</th><th className="font-medium">Agnes calls</th><th className="font-medium">Est. cost</th><th className="font-medium">Time</th></tr></thead>
                 <tbody>{summary.map((r) => (
-                  <tr key={r.s} className="border-t border-line"><td className="py-3 font-medium"><span className="mr-2 inline-block size-2.5 rounded-full" style={{ background: COLORS[r.s] ?? "#818cf8" }} />{NAMES[r.s] ?? r.s}</td><td>{r.valid}</td><td><Badge tone="info">{r.kill}%</Badge></td><td>{r.calls}</td><td>${r.cost.toFixed(3)}</td><td>{Math.round(r.secs)}s</td></tr>
+                  <tr key={r.s} className="border-t border-line"><td className="py-3 font-medium"><span className="mr-2 inline-block size-2.5 rounded-full" style={{ background: COLORS[r.s] ?? "#6696a5" }} />{NAMES[r.s] ?? r.s}</td><td>{r.valid}</td><td><Badge tone="info">{r.kill}%</Badge></td><td>{r.calls}</td><td>${r.cost.toFixed(3)}</td><td>{Math.round(r.secs)}s</td></tr>
                 ))}</tbody></table>
             </CardBody>
           </Card>

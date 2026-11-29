@@ -63,13 +63,13 @@ export function Pipeline({ run }: { run: Run }) {
                   {active ? <Loader2 className="size-4 animate-spin text-brand" /> : bad ? <X className="size-4 text-bad" /> : done ? <Check className="size-4 text-ok" /> : <Circle className="size-4 text-muted" />}
                   <span className={cn(done || active ? "text-fg" : "text-muted")}>{s.label}</span>
                 </div>
-                {s.ai && <div className="mt-1.5 text-[10px] font-semibold tracking-wider text-[#ff8a8d] uppercase">Agnes</div>}
+                {s.ai && <div className="mt-1.5 text-[10px] font-semibold tracking-wider text-brand uppercase">Agnes</div>}
               </li>
             );
           })}
         </ol>
         {(running || loopMsgs.length > 0) && (
-          <div className="mt-4 rounded-xl border border-line bg-[#0d0d12] p-3 font-mono text-xs text-muted">
+          <div className="mt-4 rounded-xl border border-line bg-raised p-3 font-mono text-xs text-muted">
             {running && <div className="mb-1 flex items-center gap-2 text-fg"><span className="size-2 rounded-full bg-brand pulse-ring" />{lastText}</div>}
             {loopMsgs.map((m, i) => <div key={i} className="truncate">› {m}</div>)}
           </div>
