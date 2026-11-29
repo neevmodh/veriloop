@@ -36,6 +36,8 @@ class Ledger:
     retries: int = 0
     rate_limited: int = 0
     failures: int = 0
+    truncated: int = 0
+    reasoning_tokens: int = 0
     seconds: float = 0.0
     events: list[dict] = field(default_factory=list)
 
@@ -104,15 +106,26 @@ class AgnesClient:
                 resp = sdk.chat.completions.create(
                     model=self.model, messages=messages, temperature=temperature, max_tokens=max_tokens
                 )
-                text = resp.choices[0].message.content or ""
-                if not text.strip():
-                    raise AgnesError("Agnes returned an empty response.")
+                choice = resp.choices[0]
+                text = choice.message.content or ""
                 usage = getattr(resp, "usage", None)
                 self.ledger.calls += 1
                 self.ledger.seconds += time.monotonic() - started
                 if usage:
                     self.ledger.prompt_tokens += usage.prompt_tokens or 0
                     self.ledger.completion_tokens += usage.completion_tokens or 0
+                    d = getattr(usage, "completion_tokens_details", None)
+                    self.ledger.reasoning_tokens += (getattr(d, "reasoning_tokens", 0) or 0) if d else 0
+                if choice.finish_reason == "length":
+                    # Reasoning models spend tokens thinking; a cut-off reply would be a truncated code block.
+                    self.ledger.truncated += 1
+                    if max_tokens < 32000:
+                        max_tokens = min(32000, max_tokens * 2)
+                        self.ledger.events.append({"tag": tag, "attempt": attempt, "ok": False, "err": "truncated"})
+                        continue
+                    raise AgnesError("Agnes reply was cut off at the maximum length even after raising the limit.")
+                if not text.strip():
+                    raise AgnesError("Agnes returned an empty response.")
                 self.ledger.events.append({"tag": tag, "attempt": attempt, "ok": True})
                 if self.use_cache:
                     CACHE_DIR.mkdir(parents=True, exist_ok=True)

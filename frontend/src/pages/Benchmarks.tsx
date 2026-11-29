@@ -4,8 +4,8 @@ import { api } from "@/lib/api";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-const COLORS: Record<string, string> = { ref: "#9494a6", baseline: "#fbbf24", veriloop: "#ed2024" };
-const NAMES: Record<string, string> = { ref: "Human reference", baseline: "Agnes single-shot", veriloop: "VeriLoop" };
+const COLORS: Record<string, string> = { ref: "#9494a6", baseline: "#fbbf24", oneshot: "#818cf8", veriloop: "#ed2024" };
+const NAMES: Record<string, string> = { ref: "Human reference", baseline: "Agnes naive single-shot", oneshot: "Agnes + VeriLoop prompt (no feedback)", veriloop: "VeriLoop (full loop)" };
 
 export default function Benchmarks() {
   const { data, isLoading } = useQuery({ queryKey: ["eval"], queryFn: api.evalLatest });
@@ -23,7 +23,7 @@ export default function Benchmarks() {
     return { s, valid: `${valid.length}/${rs.length}`, kill: valid.length ? Math.round((valid.reduce((a, r) => a + Number(r.kill_rate), 0) / valid.length) * 100) : 0,
       calls: rs.reduce((a, r) => a + Number(r.agnes_calls || 0), 0), cost: rs.reduce((a, r) => a + Number(r.est_cost_usd || 0), 0), secs: rs.reduce((a, r) => a + Number(r.seconds || 0), 0) };
   });
-  const missing = ["baseline", "veriloop"].filter((s) => !systems.includes(s));
+  const missing = ["baseline", "oneshot", "veriloop"].filter((s) => !systems.includes(s));
 
   return (
     <div className="space-y-6">

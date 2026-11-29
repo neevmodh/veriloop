@@ -1,7 +1,10 @@
 """Repeatable evaluation: REF (human testbench) vs B0 (single-shot Agnes) vs VeriLoop.
 
     python eval/run_eval.py --systems ref                          # no API key needed
-    python eval/run_eval.py --systems baseline,veriloop --problems counter,fifo
+    python eval/run_eval.py --systems baseline,oneshot,veriloop --problems counter,fifo
+
+Systems: ref = human testbench; baseline = naive single-shot prompt; oneshot = VeriLoop's spec extraction and
+prompt with NO repair loop (ablation); veriloop = full pipeline.
 
 Every system is scored by the same scorer: passes golden RTL under 3 seeds, and kill rate on a
 held-out mutant set (mutants are formally filtered; equivalent ones are reported, not counted).
@@ -24,8 +27,7 @@ from backend.pipeline.run import RunRecord, run_baseline, run_veriloop  # noqa: 
 from backend.pipeline.score import Problem, get_mutants, score_testbench  # noqa: E402
 
 PROBLEMS = ROOT / "eval" / "problems"
-# Placeholder pricing for cost estimates (USD per 1M tokens); overwrite via --price-in/--price-out.
-DEFAULT_PRICE = (0.15, 0.60)
+DEFAULT_PRICE = (0.03, 0.15)  # USD per 1M tokens: from a third-party price listing, UNVERIFIED; override with --price-in/--price-out
 
 
 def run_ref(problem: Problem, work: Path, n_heldout: int) -> RunRecord:
@@ -64,9 +66,13 @@ def main() -> int:
                 rec = run_ref(prob, work, a.n_heldout)
             else:
                 client = AgnesClient()
-                fn = run_veriloop if system == "veriloop" else run_baseline
-                kw = dict(n_heldout=a.n_heldout) | (dict(max_repairs=a.max_repairs, n_train=a.n_train) if system == "veriloop" else {})
-                rec = fn(client, prob, work, **kw)
+                if system == "baseline":
+                    rec = run_baseline(client, prob, work, n_heldout=a.n_heldout)
+                else:
+                    # "oneshot" is the ablation: identical spec extraction + prompt, but NO repair loop
+                    reps = 0 if system == "oneshot" else a.max_repairs
+                    rec = run_veriloop(client, prob, work, n_heldout=a.n_heldout, max_repairs=reps, n_train=a.n_train)
+                    rec.system = system
             rec.save(out / "runs")
             sc, led = rec.score or {}, rec.ledger or {}
             cost = (led.get("prompt_tokens", 0) * a.price_in + led.get("completion_tokens", 0) * a.price_out) / 1e6
@@ -90,7 +96,7 @@ def main() -> int:
 
 
 def write_report(out: Path, rows: list[dict]) -> None:
-    systems = sorted({r["system"] for r in rows}, key=["ref", "baseline", "veriloop"].index)
+    systems = sorted({r["system"] for r in rows}, key=["ref", "baseline", "oneshot", "veriloop"].index)
     L = ["# VeriLoop evaluation", "", f"Problems: {len({r['problem'] for r in rows})} · held-out mutants are formally filtered; equivalent ones are excluded and listed.", ""]
     L += ["## Summary", "", "| system | testbench valid (passes golden x3) | mean kill rate (valid only) | mean kill rate (invalid = 0) | Agnes calls | est. $ | seconds |", "|---|---|---|---|---|---|---|"]
     for s in systems:
