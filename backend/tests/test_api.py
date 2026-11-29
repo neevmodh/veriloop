@@ -79,3 +79,32 @@ def test_rescore_edit_and_bad_syntax(client):
     assert client.post(f"/api/runs/{rid}/rescore", json={"source": "def ("}).status_code == 400
     sc = client.post(f"/api/runs/{rid}/rescore", json={"source": r["record"]["final_tb"]}).json()
     assert sc["golden_pass"] and sc["kill_rate"] > 0.9
+
+
+def test_audit_mode_needs_no_key_and_reports_survivors(client):
+    rtl = (PROB / "golden.v").read_text()
+    weak = "import cocotb\nfrom cocotb.clock import Clock\nfrom cocotb.triggers import RisingEdge, FallingEdge\n\n@cocotb.test()\nasync def test_R1_reset(dut):\n    cocotb.start_soon(Clock(dut.clk, 10, unit='ns').start())\n    dut.rst.value = 1; dut.en.value = 0; dut.up.value = 1\n    await RisingEdge(dut.clk); await FallingEdge(dut.clk)\n    assert int(dut.count.value) == 0\n"
+    r = client.post("/api/audits", json={"rtl": rtl, "testbench": weak, "title": "weak"})
+    assert r.status_code == 200
+    run = _wait(client, r.json()["id"])
+    assert run["kind"] == "audit" and run["status"] == "ok", run["error"]
+    s = run["record"]["score"]
+    assert s["golden_pass"] and 0 < s["kill_rate"] < 0.6, s["kill_rate"]  # a reset-only testbench is weak
+    surv = [m for m in s["per_mutant"] if m["status"] == "survived"]
+    assert surv and surv[0]["original"] and surv[0]["mutated"] and surv[0]["trace"]
+    # Agnes suggestions need a key; without one the failure is explicit
+    assert "AGNES_API_KEY" in client.post(f"/api/runs/{run['id']}/suggest").json()["detail"]
+
+
+def test_audit_rejects_bad_inputs(client):
+    rtl = (PROB / "golden.v").read_text()
+    assert client.post("/api/audits", json={"rtl": rtl, "testbench": "def ("}).status_code == 400
+    assert "compile" in client.post("/api/audits", json={"rtl": "module m(; endmodule", "testbench": "x=1"}).json()["detail"].lower()
+
+
+def test_event_stream_ends_with_done(client):
+    rtl = (PROB / "golden.v").read_text()
+    rid = client.post("/api/audits", json={"rtl": rtl, "testbench": (PROB / "ref_tb.py").read_text()}).json()["id"]
+    with client.stream("GET", f"/api/runs/{rid}/stream") as r:
+        body = "".join(r.iter_text())
+    assert "event: progress" in body and "event: done" in body and "stage:mutants" in body

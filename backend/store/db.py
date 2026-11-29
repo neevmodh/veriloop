@@ -26,14 +26,18 @@ def conn() -> sqlite3.Connection:
     c = sqlite3.connect(DB_PATH, check_same_thread=False)
     c.row_factory = sqlite3.Row
     c.executescript(SCHEMA)
+    try:  # lightweight migration for databases created before runs had a kind
+        c.execute("ALTER TABLE runs ADD COLUMN kind TEXT DEFAULT 'generate'")
+    except sqlite3.OperationalError:
+        pass
     return c
 
 
-def create_run(title: str, mode: str, model: str, spec: str, rtl: str, top: str) -> str:
+def create_run(title: str, mode: str, model: str, spec: str, rtl: str, top: str, kind: str = "generate") -> str:
     rid = uuid.uuid4().hex[:10]
     with _lock, conn() as c:
-        c.execute("INSERT INTO runs(id,created,title,mode,model,status,spec,rtl,top) VALUES (?,?,?,?,?,?,?,?,?)",
-                  (rid, time.time(), title, mode, model, "running", spec, rtl, top))
+        c.execute("INSERT INTO runs(id,created,title,mode,model,status,spec,rtl,top,kind) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                  (rid, time.time(), title, mode, model, "running", spec, rtl, top, kind))
     return rid
 
 
@@ -61,9 +65,20 @@ def get_run(rid: str) -> dict | None:
     return d
 
 
+def events_since(rid: str, after_id: int) -> list[dict]:
+    with _lock, conn() as c:
+        return [dict(e) for e in c.execute("SELECT id,ts,msg FROM events WHERE run_id=? AND id>? ORDER BY id", (rid, after_id))]
+
+
+def run_status(rid: str) -> str | None:
+    with _lock, conn() as c:
+        r = c.execute("SELECT status FROM runs WHERE id=?", (rid,)).fetchone()
+    return r["status"] if r else None
+
+
 def list_runs() -> list[dict]:
     with _lock, conn() as c:
-        return [dict(r) for r in c.execute("SELECT id,created,title,mode,model,status FROM runs ORDER BY created DESC LIMIT 50")]
+        return [dict(r) for r in c.execute("SELECT id,created,title,mode,model,status,kind FROM runs ORDER BY created DESC LIMIT 50")]
 
 
 def set_decision(rid: str, test: str, decision: str, note: str = "") -> None:

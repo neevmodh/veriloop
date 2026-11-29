@@ -30,6 +30,7 @@ class Attempt:
 class RunRecord:
     problem: str
     system: str
+    kind: str = "generate"
     status: str = "pending"        # ok | golden_failed | error
     error: str = ""
     plan: dict | None = None
@@ -56,15 +57,20 @@ def _failure_text(last) -> str:
 
 def run_veriloop(client, problem: Problem, work: Path, max_repairs: int = 4, n_train: int = 40, n_heldout: int = 60, progress=print) -> RunRecord:
     rec = RunRecord(problem.name, "veriloop")
+    rec.kind = "generate"
     t0 = time.monotonic()
     try:
+        progress("stage:validate|Checking the RTL compiles and reading its ports")
         check_compiles(problem.golden)
         plist = ports(problem.golden, problem.top)
+        progress("stage:plan|Agnes is extracting numbered requirements from the spec")
         plan: Plan = extract_plan(client, problem.spec, plist, problem.top)
         rec.plan = asdict(plan)
         progress(f"[{problem.name}] plan: {len(plan.requirements)} requirements, {sum(r.quote_verified for r in plan.requirements)} quotes verified")
+        progress("stage:mutants|Building and formally classifying injected bugs")
         train = get_mutants(problem, "train", n_train, work / "mutants")
 
+        progress("stage:generate|Agnes is writing the reference model and cocotb tests")
         tb = gen.generate(client, plan, plist)
         rounds = 0
         produced_by = "initial"
@@ -79,7 +85,7 @@ def run_veriloop(client, problem: Problem, work: Path, max_repairs: int = 4, n_t
                 att.golden_pass = passed == 3
                 failure = _failure_text(last)
             if not att.golden_pass:
-                progress(f"[{problem.name}] round {rounds}: fails golden -> repair")
+                progress(f"stage:repair|Round {rounds}: testbench fails the known-good RTL, asking Agnes to fix it")
                 if rounds >= max_repairs:
                     rec.status = "golden_failed"
                     break
@@ -89,7 +95,7 @@ def run_veriloop(client, problem: Problem, work: Path, max_repairs: int = 4, n_t
                 continue
             rep = mutation_score(train, problem.top, work / f"r{rounds}" / "tb", "tb_gen", work / f"r{rounds}" / "mut")
             att.train_kill_rate, att.survivors = rep.kill_rate, len(rep.survivors)
-            progress(f"[{problem.name}] round {rounds}: passes golden, train kill {rep.kill_rate:.0%} ({rep.killed}/{rep.distinguishable})")
+            progress(f"stage:mutation|Round {rounds}: passes golden; feedback bugs caught {rep.killed}/{rep.distinguishable} ({rep.kill_rate:.0%})")
             if not rep.survivors or rounds >= max_repairs:
                 rec.status = "ok"
                 break
@@ -98,6 +104,7 @@ def run_veriloop(client, problem: Problem, work: Path, max_repairs: int = 4, n_t
             tb = gen.strengthen_for_survivors(client, plan, tb.source, surv)
             produced_by = "strengthen"
         rec.final_tb = tb.source
+        progress("stage:final|Scoring on held-out bugs the model never saw")
         held = get_mutants(problem, "heldout", n_heldout, work / "mutants")
         sc = score_testbench(problem, tb.source, work / "final", held)
         rec.score = sc.as_dict(full=True)
@@ -128,4 +135,30 @@ def run_baseline(client, problem: Problem, work: Path, n_heldout: int = 60, prog
     except (AgnesError, RtlError, ValueError) as e:
         rec.status, rec.error = "error", f"{type(e).__name__}: {e}"
     rec.ledger, rec.seconds = client.ledger.as_dict(), time.monotonic() - t0
+    return rec
+
+
+def run_audit(problem: Problem, tb_source: str, work: Path, n_each: int = 60, progress=print) -> RunRecord:
+    """Grade an EXISTING testbench against the RTL by mutation. Deterministic: needs no Agnes key."""
+    rec = RunRecord(problem.name, "audit", kind="audit")
+    t0 = time.monotonic()
+    try:
+        progress("stage:validate|Checking the RTL compiles and reading its ports")
+        check_compiles(problem.golden)
+        import ast
+        try:
+            ast.parse(tb_source)
+        except SyntaxError as e:
+            raise ValueError(f"testbench has a syntax error on line {e.lineno}: {e.msg}") from e
+        progress("stage:mutants|Building and formally classifying injected bugs")
+        muts = get_mutants(problem, "train", n_each, work / "mutants") + get_mutants(problem, "heldout", n_each, work / "mutants")
+        for i, m in enumerate(muts):
+            m.id = i
+        progress("stage:final|Running your testbench against the golden RTL and every injected bug")
+        sc = score_testbench(problem, tb_source, work / "final", muts)
+        rec.final_tb, rec.score = tb_source, sc.as_dict(full=True)
+        rec.status = "ok" if sc.golden_pass else "golden_failed"
+    except (RtlError, ValueError) as e:
+        rec.status, rec.error = "error", f"{type(e).__name__}: {e}"
+    rec.seconds = time.monotonic() - t0
     return rec
