@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="ref_tb" errors="0" failures="4" skipped="0" tests="4" time="0.001" timestamp="2026-11-29T14:45:33.295771+00:00" hostname="n14"><testcase classname="ref_tb" name="test_R1_reset" time="0.000"><failure message="reset must clear count&#10;assert 1 == 0&#10; +  where 1 = int(LogicArray('0001', Range(3, 'downto', 0)))&#10; +    where LogicArray('0001', Range(3, 'downto', 0)) = PackedObject(counter.count).value&#10; +      where PackedObject(counter.count) = HierarchyObject(counter with definition counter (at /private/var/folders/qm/k_h57s3j09z0_rhbcwxtgdqm0000gn/T/tmpj7dmbdeq/mut/mut_029.v)).count" type="AssertionError">Traceback (most recent call last):
+  File "/Users/neev/Downloads/Hackathon/codereded/veriloop/eval/problems/counter/ref_tb.py", line 24, in test_R1_reset
+    assert int(dut.count.value) == 0, "reset must clear count"
+AssertionError: reset must clear count
+assert 1 == 0
+ +  where 1 = int(LogicArray('0001', Range(3, 'downto', 0)))
+ +    where LogicArray('0001', Range(3, 'downto', 0)) = PackedObject(counter.count).value
+ +      where PackedObject(counter.count) = HierarchyObject(counter with definition counter (at /private/var/folders/qm/k_h57s3j09z0_rhbcwxtgdqm0000gn/T/tmpj7dmbdeq/mut/mut_029.v)).count
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1" /><property name="file" value="/Users/neev/Downloads/Hackathon/codereded/veriloop/eval/problems/counter/ref_tb.py" /><property name="line" value="16" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="65.0" /><property name="sim_time_duration" value="65.0" /><property name="sim_time_ratio" value="194586.30482550527" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1
+</system-err></testcase><testcase classname="ref_tb" name="test_R2_count_and_wrap" time="0.000"><failure message="assert 2 == 1&#10; +  where 2 = int(LogicArray('0010', Range(3, 'downto', 0)))&#10; +    where LogicArray('0010', Range(3, 'downto', 0)) = PackedObject(counter.count).value&#10; +      where PackedObject(counter.count) = HierarchyObject(counter with definition counter (at /private/var/folders/qm/k_h57s3j09z0_rhbcwxtgdqm0000gn/T/tmpj7dmbdeq/mut/mut_029.v)).count" type="AssertionError">Traceback (most recent call last):
+  File "/Users/neev/Downloads/Hackathon/codereded/veriloop/eval/problems/counter/ref_tb.py", line 35, in test_R2_count_and_wrap
+    assert int(dut.count.value) == model
+AssertionError: assert 2 == 1
+ +  where 2 = int(LogicArray('0010', Range(3, 'downto', 0)))
+ +    where LogicArray('0010', Range(3, 'downto', 0)) = PackedObject(counter.count).value
+ +      where PackedObject(counter.count) = HierarchyObject(counter with definition counter (at /private/var/folders/qm/k_h57s3j09z0_rhbcwxtgdqm0000gn/T/tmpj7dmbdeq/mut/mut_029.v)).count
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1" /><property name="file" value="/Users/neev/Downloads/Hackathon/codereded/veriloop/eval/problems/counter/ref_tb.py" /><property name="line" value="27" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="65.001" /><property name="sim_time_stop" value="80.001" /><property name="sim_time_duration" value="15.0" /><property name="sim_time_ratio" value="108959.3594815237" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1
+</system-err></testcase><testcase classname="ref_tb" name="test_R3_hold" time="0.000"><failure message="assert 4 == 5&#10; +  where 4 = int(LogicArray('0100', Range(3, 'downto', 0)))&#10; +    where LogicArray('0100', Range(3, 'downto', 0)) = PackedObject(counter.count).value&#10; +      where PackedObject(counter.count) = HierarchyObject(counter with definition counter (at /private/var/folders/qm/k_h57s3j09z0_rhbcwxtgdqm0000gn/T/tmpj7dmbdeq/mut/mut_029.v)).count" type="AssertionError">Traceback (most recent call last):
+  File "/Users/neev/Downloads/Hackathon/codereded/veriloop/eval/problems/counter/ref_tb.py", line 53, in test_R3_hold
+    assert int(dut.count.value) == held
+AssertionError: assert 4 == 5
+ +  where 4 = int(LogicArray('0100', Range(3, 'downto', 0)))
+ +    where LogicArray('0100', Range(3, 'downto', 0)) = PackedObject(counter.count).value
+ +      where PackedObject(counter.count) = HierarchyObject(counter with definition counter (at /private/var/folders/qm/k_h57s3j09z0_rhbcwxtgdqm0000gn/T/tmpj7dmbdeq/mut/mut_029.v)).count
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1" /><property name="file" value="/Users/neev/Downloads/Hackathon/codereded/veriloop/eval/problems/counter/ref_tb.py" /><property name="line" value="43" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="80.002" /><property name="sim_time_stop" value="125.002" /><property name="sim_time_duration" value="45.0" /><property name="sim_time_ratio" value="312500.0205262862" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1
+</system-err></testcase><testcase classname="ref_tb" name="test_R4_wrap_flag" time="0.000"><failure message="assert 1 == 15&#10; +  where 1 = int(LogicArray('0001', Range(3, 'downto', 0)))&#10; +    where LogicArray('0001', Range(3, 'downto', 0)) = PackedObject(counter.count).value&#10; +      where PackedObject(counter.count) = HierarchyObject(counter with definition counter (at /private/var/folders/qm/k_h57s3j09z0_rhbcwxtgdqm0000gn/T/tmpj7dmbdeq/mut/mut_029.v)).count" type="AssertionError">Traceback (most recent call last):
+  File "/Users/neev/Downloads/Hackathon/codereded/veriloop/eval/problems/counter/ref_tb.py", line 68, in test_R4_wrap_flag
+    assert int(dut.count.value) == model
+AssertionError: assert 1 == 15
+ +  where 1 = int(LogicArray('0001', Range(3, 'downto', 0)))
+ +    where LogicArray('0001', Range(3, 'downto', 0)) = PackedObject(counter.count).value
+ +      where PackedObject(counter.count) = HierarchyObject(counter with definition counter (at /private/var/folders/qm/k_h57s3j09z0_rhbcwxtgdqm0000gn/T/tmpj7dmbdeq/mut/mut_029.v)).count
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1" /><property name="file" value="/Users/neev/Downloads/Hackathon/codereded/veriloop/eval/problems/counter/ref_tb.py" /><property name="line" value="56" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="125.003" /><property name="sim_time_stop" value="140.003" /><property name="sim_time_duration" value="14.999999999999986" /><property name="sim_time_ratio" value="138888.95415336094" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1
+</system-err></testcase></testsuite></testsuites>
