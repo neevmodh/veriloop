@@ -11,7 +11,7 @@ from backend.checks.rtl_info import RtlError, check_compiles, ports
 from backend.checks.simulate import mutation_score
 from . import generate_tb as gen
 from .common import extract_python, prompt
-from .score import TRAIN_SEED, Problem, Score, check_golden, get_mutants, score_testbench, write_tb
+from .score import Problem, Score, check_golden, get_mutants, score_testbench, write_tb
 from .spec_extract import Plan, SpecError, extract_plan
 
 
@@ -63,7 +63,7 @@ def run_veriloop(client, problem: Problem, work: Path, max_repairs: int = 4, n_t
         plan: Plan = extract_plan(client, problem.spec, plist, problem.top)
         rec.plan = asdict(plan)
         progress(f"[{problem.name}] plan: {len(plan.requirements)} requirements, {sum(r.quote_verified for r in plan.requirements)} quotes verified")
-        train = get_mutants(problem, TRAIN_SEED, n_train, work / "mutants")
+        train = get_mutants(problem, "train", n_train, work / "mutants")
 
         tb = gen.generate(client, plan, plist)
         rounds = 0
@@ -98,7 +98,7 @@ def run_veriloop(client, problem: Problem, work: Path, max_repairs: int = 4, n_t
             tb = gen.strengthen_for_survivors(client, plan, tb.source, surv)
             produced_by = "strengthen"
         rec.final_tb = tb.source
-        held = get_mutants(problem, 2, n_heldout, work / "mutants")
+        held = get_mutants(problem, "heldout", n_heldout, work / "mutants")
         sc = score_testbench(problem, tb.source, work / "final", held)
         rec.score = sc.as_dict(full=True)
         if rec.status == "ok" and not sc.golden_pass:
@@ -121,7 +121,7 @@ def run_baseline(client, problem: Problem, work: Path, n_heldout: int = 60, prog
         )
         src = extract_python(client.chat([{"role": "user", "content": p}], temperature=0.2, tag="baseline"))
         rec.final_tb = src
-        held = get_mutants(problem, 2, n_heldout, work / "mutants")
+        held = get_mutants(problem, "heldout", n_heldout, work / "mutants")
         sc = score_testbench(problem, src, work / "final", held)
         rec.score = sc.as_dict(full=True)
         rec.status = "ok" if sc.golden_pass else "golden_failed"

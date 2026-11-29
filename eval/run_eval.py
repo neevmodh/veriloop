@@ -31,10 +31,10 @@ DEFAULT_PRICE = (0.15, 0.60)
 def run_ref(problem: Problem, work: Path, n_heldout: int) -> RunRecord:
     rec = RunRecord(problem.name, "ref")
     t0 = time.monotonic()
-    held = get_mutants(problem, 2, n_heldout, work / "mutants")
+    held = get_mutants(problem, "heldout", n_heldout, work / "mutants")
     rec.final_tb = (problem.dir / "ref_tb.py").read_text()
     sc = score_testbench(problem, rec.final_tb, work / "final", held)
-    rec.score, rec.status = sc.as_dict(), "ok" if sc.golden_pass else "golden_failed"
+    rec.score, rec.status = sc.as_dict(full=True), "ok" if sc.golden_pass else "golden_failed"
     rec.seconds = time.monotonic() - t0
     return rec
 

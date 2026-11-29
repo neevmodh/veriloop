@@ -198,7 +198,7 @@ def rescore(rid: str, body: Rescore):
         raise HTTPException(400, f"syntax error on line {e.lineno}: {e.msg}")
     work = RUNS / rid
     prob = Problem(r["title"], work, r["top"], r["spec"], work / "golden.v", "user")
-    held = get_mutants(prob, 2, 60, work / "pipeline" / "mutants")
+    held = get_mutants(prob, "heldout", 60, work / "pipeline" / "mutants")
     sc = score_testbench(prob, body.source, work / "edited", held)
     return sc.as_dict(full=True)
 

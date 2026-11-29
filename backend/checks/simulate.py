@@ -58,7 +58,8 @@ class MutationReport:
     killed: int = 0
     survivors: list = field(default_factory=list)  # Mutant objects the testbench missed
     equivalent_within_bound: int = 0
-    invalid: int = 0  # mutants that did not compile / inconclusive
+    invalid: int = 0  # mutants that did not compile
+    inconclusive: int = 0  # formal and simulation both gave no verdict: excluded from the score
     per_mutant: list[dict] = field(default_factory=list)
 
     @property
@@ -76,10 +77,13 @@ def mutation_score(mutants, top: str, tb_dir: Path, module: str, workdir: Path, 
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         results = list(ex.map(one, mutants))
     for m, r in results:
-        entry = {"id": m.id, "mode": m.mode, "wire": m.wire, "description": m.description, "distinguishable": m.distinguishable}
+        entry = {"id": m.id, "category": m.category, "operator": m.operator, "line": m.line, "original": m.original, "mutated": m.mutated, "distinguishable": m.distinguishable, "trace": m.trace}
         if m.distinguishable is False:
             rep.equivalent_within_bound += 1
             entry["status"] = "equivalent_within_bound"
+        elif m.distinguishable is None:
+            rep.inconclusive += 1
+            entry["status"] = "inconclusive"
         elif not r.compiled:
             rep.invalid += 1
             entry["status"] = "invalid_mutant"

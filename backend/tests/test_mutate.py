@@ -1,43 +1,62 @@
 import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
 
-from backend.checks.mutate import Mutant, check_distinguishable, generate_mutants
+from backend.checks import srcmutate
+from backend.checks.mutate import build
+from backend.checks.formal import detect_clock, detect_reset
 
-pytestmark = pytest.mark.skipif(shutil.which("yosys") is None, reason="yosys not installed")
-GOLDEN = Path(__file__).resolve().parents[2] / "eval/problems/counter/golden.v"
-
-
-@pytest.fixture()
-def work(tmp_path):
-    generate_mutants(GOLDEN, "counter", tmp_path, n=1)  # stages golden.v in tmp_path
-    return tmp_path
+pytestmark = pytest.mark.skipif(shutil.which("yosys") is None or shutil.which("iverilog") is None, reason="EDA tools missing")
+PROBS = Path(__file__).resolve().parents[2] / "eval/problems"
+COUNTER = PROBS / "counter/golden.v"
 
 
-def _variant(work, name, old, new):
-    p = work / name
-    p.write_text(GOLDEN.read_text().replace(old, new))
-    return Mutant(0, "manual", name, p)
+def test_mutants_are_readable_single_line_changes():
+    src = COUNTER.read_text()
+    ms = srcmutate.sample(src, "train", 40)
+    assert len(ms) >= 10
+    for m in ms:
+        assert m.original_line != m.mutated_line and m.line >= 1
+    ops = {m.operator for m in ms}
+    assert any("\u2192" in o for o in ops)
 
 
-def test_generates_mutants(tmp_path):
-    ms = generate_mutants(GOLDEN, "counter", tmp_path, n=10)
-    assert 5 <= len(ms) <= 10 and all(m.path.exists() for m in ms)
+def test_train_and_heldout_pools_are_disjoint():
+    for name in ("counter", "fifo", "arbiter", "alu"):
+        src = (PROBS / name / "golden.v").read_text()
+        t = {m.source for m in srcmutate.sample(src, "train", 200)}
+        h = {m.source for m in srcmutate.sample(src, "heldout", 200)}
+        assert t and h and not (t & h), name
 
 
-def test_identical_design_is_not_distinguishable(work):
-    (work / "_n.ys").write_text("read_verilog golden.v\nhierarchy -top counter\nproc\nopt_clean\nwrite_verilog -noattr same.v\n")
-    subprocess.run(["yosys", "-q", "-s", "_n.ys"], cwd=work, check=True)
-    assert check_distinguishable(GOLDEN, Mutant(0, "n", "same", work / "same.v"), "counter", work) is False
+def test_lexer_ignores_declarations_comments_and_ranges():
+    src = "module m(input [7:0] a, output [7:0] y);\n// a + b == 3\nassign y = a + 8'd1; /* x < y */\nendmodule"
+    ops = {c.operator for c in srcmutate.candidates(src)}
+    assert "+\u2192-" in ops
+    assert not any("7" in o and "\u2192" in o and o.startswith("7") for o in ops)  # [7:0] range untouched
+    assert all("x" not in o for o in ops)
 
 
-def test_equivalent_rewrite_is_not_distinguishable(work):
-    m = _variant(work, "eq.v", "count + 4'd1", "count - 4'hF")
-    assert check_distinguishable(GOLDEN, m, "counter", work) is False
+def test_reset_and_clock_detection():
+    P = [{"name": "clk", "dir": "input", "width": 1}, {"name": "rst_n", "dir": "input", "width": 1}]
+    assert detect_clock(P) == "clk" and detect_reset(P) == ("rst_n", 0)
+    P[1]["name"] = "rst"
+    assert detect_reset(P) == ("rst", 1)
 
 
-def test_real_bug_is_distinguishable(work):
-    m = _variant(work, "bug.v", "count + 4'd1", "count + 4'd2")
-    assert check_distinguishable(GOLDEN, m, "counter", work) is True
+def test_build_classifies_and_replays_counterexamples(tmp_path):
+    ms = build(COUNTER, "counter", tmp_path, "heldout", 40)
+    assert len(ms) >= 10
+    dist = [m for m in ms if m.distinguishable]
+    assert dist and all(m.trace for m in dist), "every distinguishable mutant carries a reproducible trace"
+    t = dist[0].trace
+    assert t["steps"][0]["in"]["rst"] == 1 and t["first_diff_step"] >= 2 and t["diff_outputs"]
+    assert t["steps"][-1]["gold"] != t["steps"][-1]["bug"]
+    # known-equivalent mutants must be recognised, not scored
+    assert any(m.distinguishable is False for m in ms)
+
+
+def test_combinational_design_uses_fallback_when_sat_cannot_model(tmp_path):
+    ms = build(PROBS / "alu/golden.v", "alu", tmp_path, "heldout", 60)
+    assert all(m.distinguishable is not None for m in ms)

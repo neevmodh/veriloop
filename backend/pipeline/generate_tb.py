@@ -61,8 +61,39 @@ def repair_after_golden_failure(client, plan: Plan, tb: str, failures: str) -> T
     return TbResult(src, lint_testbench(src, plan))
 
 
+def _stimulus_table(trace: dict) -> str:
+    """Inputs only, per cycle. Expected values are intentionally NOT given: Agnes must derive them from the spec."""
+    names = trace["inputs"]
+    rows = ["cycle | " + " ".join(names)]
+    for r in trace["steps"]:
+        rows.append(f"{r['step']:>5} | " + " ".join(str(r["in"].get(n, 0)) for n in names))
+    return "\n".join(rows)
+
+
+def describe_survivors(survivors: list[dict], limit: int = 6) -> str:
+    """Diverse survivors (round-robin by operator category) as RTL hunk + exposing stimulus."""
+    by_cat: dict[str, list[dict]] = {}
+    for sv in survivors:
+        by_cat.setdefault(sv.get("category", "?"), []).append(sv)
+    picked: list[dict] = []
+    while len(picked) < limit and any(by_cat.values()):
+        for cat in sorted(by_cat):
+            if by_cat[cat] and len(picked) < limit:
+                picked.append(by_cat[cat].pop(0))
+    blocks = []
+    for sv in picked:
+        b = [f"### Missed bug ({sv.get('category')}: {sv.get('operator')}), RTL line {sv.get('line')}",
+             f"correct RTL: {sv.get('original')}", f"buggy RTL  : {sv.get('mutated')}"]
+        t = sv.get("trace")
+        if t:
+            b.append("A stimulus that exposes it (cycle 1 is reset), inputs only:")
+            b.append(_stimulus_table(t))
+            b.append(f"After the last cycle the output(s) {', '.join(t['diff_outputs'])} differ between the correct and the buggy design.")
+        blocks.append("\n".join(b))
+    return "\n\n".join(blocks)
+
+
 def strengthen_for_survivors(client, plan: Plan, tb: str, survivors: list[dict]) -> TbResult:
-    lines = "\n".join(f"- {s['mode']} fault near signal '{s.get('wire') or 'internal logic'}'" for s in survivors[:12])
-    p = prompt("repair_mutants", requirements=_reqs_block(plan), tb=tb, survivors=lines)
+    p = prompt("repair_mutants", requirements=_reqs_block(plan), tb=tb, survivors=describe_survivors(survivors))
     src = extract_python(client.chat([{"role": "user", "content": p}], temperature=0.2, tag="repair_mutants"))
     return TbResult(src, lint_testbench(src, plan))

@@ -5,11 +5,9 @@ import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from backend.checks.mutate import Mutant, classify, generate_mutants
+from backend.checks.mutate import Mutant, build
 from backend.checks.simulate import MutationReport, mutation_score, run_testbench
 
-HELDOUT_SEED = 2
-TRAIN_SEED = 1
 
 
 @dataclass
@@ -37,6 +35,7 @@ class Score:
     distinguishable: int = 0
     equivalent: int = 0
     invalid: int = 0
+    inconclusive: int = 0
     note: str = ""
     per_mutant: list[dict] = field(default_factory=list)
 
@@ -47,11 +46,9 @@ class Score:
         return d
 
 
-def get_mutants(problem: Problem, seed: int, n: int, cache: Path) -> list[Mutant]:
-    """Deterministic mutant set, formally filtered; cached so all systems see the same bugs."""
-    wd = cache / f"{problem.name}_s{seed}_n{n}"
-    ms = generate_mutants(problem.golden, problem.top, wd, n=n, seed=seed)
-    return classify(problem.golden, problem.top, ms, wd)
+def get_mutants(problem: Problem, split: str, n: int, cache: Path) -> list[Mutant]:
+    """Deterministic, formally classified mutant set; cached so every system is scored on the same bugs."""
+    return build(problem.golden, problem.top, cache / f"{problem.name}_{split}", split, n)
 
 
 def write_tb(tb_source: str, d: Path, module: str = "tb_gen") -> Path:
@@ -83,4 +80,5 @@ def score_testbench(problem: Problem, tb_source: str, work: Path, mutants: list[
     rep: MutationReport = mutation_score(mutants, problem.top, tb_dir, module, work / "mut")
     sc.kill_rate, sc.killed, sc.distinguishable = rep.kill_rate, rep.killed, rep.distinguishable
     sc.equivalent, sc.invalid, sc.per_mutant = rep.equivalent_within_bound, rep.invalid, rep.per_mutant
+    sc.inconclusive = rep.inconclusive
     return sc

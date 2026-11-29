@@ -11,12 +11,13 @@
     "golden_pass": true,
     "golden_seeds_passed": 3,
     "kill_rate": 1.0,
-    "killed": 56,
-    "distinguishable": 56,
-    "equivalent": 4,
+    "killed": 14,
+    "distinguishable": 14,
+    "equivalent": 1,
     "invalid": 0,
+    "inconclusive": 0,
     "note": ""
   },
   "ledger": {},
-  "seconds": 8.306276999996044
+  "seconds": 2.7913065000320785
 }
