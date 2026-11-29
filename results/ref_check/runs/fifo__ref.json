@@ -1,0 +1,22 @@
+{
+  "problem": "fifo",
+  "system": "ref",
+  "status": "ok",
+  "error": "",
+  "plan": null,
+  "attempts": [],
+  "final_tb": "import random\nfrom collections import deque\n\nimport cocotb\nfrom cocotb.clock import Clock\nfrom cocotb.triggers import FallingEdge, RisingEdge\n\n\nclass Model:\n    def __init__(self):\n        self.q, self.dout = deque(), 0\n\n    # pop must use pre-edge contents (write is not visible to a same-edge read)\n    def step(self, wr, rd, din):\n        pre = list(self.q)\n        full, empty = len(pre) == 8, len(pre) == 0\n        if rd and not empty:\n            self.dout = pre[0]\n            self.q.popleft()\n        if wr and not full:\n            self.q.append(din)\n\n\nasync def init(dut):\n    cocotb.start_soon(Clock(dut.clk, 10, unit=\"ns\").start())\n    dut.rst.value, dut.wr_en.value, dut.rd_en.value, dut.din.value = 1, 0, 0, 0\n    await RisingEdge(dut.clk); await FallingEdge(dut.clk)\n    dut.rst.value = 0\n\n\ndef flags(m):\n    return int(len(m.q) == 0), int(len(m.q) == 8)\n\n\nasync def drive(dut, m, wr, rd, din):\n    dut.wr_en.value, dut.rd_en.value, dut.din.value = wr, rd, din\n    await RisingEdge(dut.clk); await FallingEdge(dut.clk)\n    m.step(wr, rd, din)\n    empty, full = flags(m)\n    assert int(dut.dout.value) == m.dout, f\"dout {int(dut.dout.value)} != {m.dout}\"\n    assert int(dut.empty.value) == empty, \"empty flag\"\n    assert int(dut.full.value) == full, \"full flag\"\n\n\n@cocotb.test()\nasync def test_R1_reset(dut):\n    await init(dut); m = Model()\n    for v in (5, 6, 7):\n        await drive(dut, m, 1, 0, v)\n    await drive(dut, m, 0, 1, 0)\n    dut.rst.value = 1\n    await RisingEdge(dut.clk); await FallingEdge(dut.clk)\n    dut.rst.value = 0\n    assert int(dut.empty.value) == 1 and int(dut.dout.value) == 0\n\n\n@cocotb.test()\nasync def test_R2_R3_fill_and_overflow(dut):\n    await init(dut); m = Model()\n    for v in range(11):\n        await drive(dut, m, 1, 0, 100 + v)\n    assert int(dut.full.value) == 1\n    for _ in range(9):\n        await drive(dut, m, 0, 1, 0)\n    assert int(dut.empty.value) == 1\n\n\n@cocotb.test()\nasync def test_R4_underflow(dut):\n    await init(dut); m = Model()\n    await drive(dut, m, 1, 0, 42)\n    await drive(dut, m, 0, 1, 0)\n    for _ in range(3):\n        await drive(dut, m, 0, 1, 0)\n    assert int(dut.dout.value) == 42\n\n\n@cocotb.test()\nasync def test_R6_simultaneous(dut):\n    await init(dut); m = Model()\n    await drive(dut, m, 1, 1, 9)          # empty: read ignored, write ok\n    for v in range(7):\n        await drive(dut, m, 1, 0, v)\n    assert int(dut.full.value) == 1\n    await drive(dut, m, 1, 1, 77)         # full: write ignored, read ok\n    await drive(dut, m, 1, 1, 78)\n\n\n@cocotb.test()\nasync def test_random_vs_model(dut):\n    await init(dut); m = Model(); random.seed(3)\n    for _ in range(600):\n        await drive(dut, m, random.random() < 0.55, random.random() < 0.5, random.randint(0, 255))\n",
+  "score": {
+    "compiles": true,
+    "golden_pass": true,
+    "golden_seeds_passed": 3,
+    "kill_rate": 0.9166666666666666,
+    "killed": 55,
+    "distinguishable": 60,
+    "equivalent": 0,
+    "invalid": 0,
+    "note": ""
+  },
+  "ledger": {},
+  "seconds": 7.254406083957292
+}

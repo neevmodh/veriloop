@@ -1,0 +1,22 @@
+{
+  "problem": "seqdet",
+  "system": "ref",
+  "status": "ok",
+  "error": "",
+  "plan": null,
+  "attempts": [],
+  "final_tb": "import random\n\nimport cocotb\nfrom cocotb.clock import Clock\nfrom cocotb.triggers import FallingEdge, RisingEdge\n\n\nclass Model:\n    def __init__(self):\n        self.hist, self.detect = [0, 0, 0], 0\n\n    def step(self, valid, din):\n        if valid:\n            self.detect = int(self.hist + [din] == [1, 0, 1, 1])\n            self.hist = (self.hist + [din])[-3:]\n        else:\n            self.detect = 0\n\n\nasync def init(dut):\n    cocotb.start_soon(Clock(dut.clk, 10, unit=\"ns\").start())\n    dut.rst.value, dut.valid.value, dut.din.value = 1, 0, 0\n    await RisingEdge(dut.clk); await FallingEdge(dut.clk)\n    dut.rst.value = 0\n\n\nasync def tick(dut, m, valid, din):\n    dut.valid.value, dut.din.value = valid, din\n    await RisingEdge(dut.clk); await FallingEdge(dut.clk)\n    m.step(valid, din)\n    assert int(dut.detect.value) == m.detect, f\"valid={valid} din={din} detect={int(dut.detect.value)} expected {m.detect}\"\n\n\n@cocotb.test()\nasync def test_R1_reset_clears_history(dut):\n    await init(dut); m = Model()\n    for b in (1, 0, 1):\n        await tick(dut, m, 1, b)\n    dut.rst.value = 1\n    await RisingEdge(dut.clk); await FallingEdge(dut.clk)\n    dut.rst.value = 0; m = Model()\n    await tick(dut, m, 1, 1)          # must NOT complete a sequence using pre-reset bits\n    assert int(dut.detect.value) == 0\n\n\n@cocotb.test()\nasync def test_R3_R4_basic_and_overlap(dut):\n    await init(dut); m = Model()\n    for b in (1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1):\n        await tick(dut, m, 1, b)\n\n\n@cocotb.test()\nasync def test_R2_valid_gating(dut):\n    await init(dut); m = Model()\n    for v, b in ((1, 1), (0, 0), (1, 0), (0, 1), (1, 1), (0, 1), (1, 1), (1, 1)):\n        await tick(dut, m, v, b)\n\n\n@cocotb.test()\nasync def test_R5_single_cycle_pulse(dut):\n    await init(dut); m = Model()\n    for b in (1, 0, 1, 1):\n        await tick(dut, m, 1, b)\n    assert int(dut.detect.value) == 1\n    await tick(dut, m, 0, 0)\n    assert int(dut.detect.value) == 0\n\n\n@cocotb.test()\nasync def test_random_vs_model(dut):\n    await init(dut); m = Model(); random.seed(11)\n    for _ in range(800):\n        await tick(dut, m, int(random.random() < 0.7), random.randint(0, 1))\n",
+  "score": {
+    "compiles": true,
+    "golden_pass": true,
+    "golden_seeds_passed": 3,
+    "kill_rate": 0.9615384615384616,
+    "killed": 50,
+    "distinguishable": 52,
+    "equivalent": 8,
+    "invalid": 0,
+    "note": ""
+  },
+  "ledger": {},
+  "seconds": 7.4161005829810165
+}

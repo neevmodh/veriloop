@@ -12,3 +12,5 @@ results/*.csv
 !results/.gitkeep
 veriloop.db
 .DS_Store
+
+results/**/work/

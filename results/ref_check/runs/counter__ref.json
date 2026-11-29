@@ -1,0 +1,22 @@
+{
+  "problem": "counter",
+  "system": "ref",
+  "status": "ok",
+  "error": "",
+  "plan": null,
+  "attempts": [],
+  "final_tb": "\"\"\"Hand-written reference testbench (REF) for the counter, used as the human baseline.\"\"\"\nimport random\n\nimport cocotb\nfrom cocotb.clock import Clock\nfrom cocotb.triggers import FallingEdge, RisingEdge\n\n\nasync def start(dut):\n    cocotb.start_soon(Clock(dut.clk, 10, unit=\"ns\").start())\n    dut.rst.value = 1; dut.en.value = 0; dut.up.value = 1\n    await RisingEdge(dut.clk); await FallingEdge(dut.clk)\n    dut.rst.value = 0\n\n\n@cocotb.test()\nasync def test_R1_reset(dut):\n    await start(dut)\n    dut.en.value = 1\n    for _ in range(5):\n        await FallingEdge(dut.clk)\n    dut.rst.value = 1\n    await FallingEdge(dut.clk)\n    assert int(dut.count.value) == 0, \"reset must clear count\"\n\n\n@cocotb.test()\nasync def test_R2_count_and_wrap(dut):\n    model = 0\n    await start(dut)\n    dut.en.value = 1; dut.up.value = 1\n    for _ in range(20):\n        await FallingEdge(dut.clk)\n        model = (model + 1) % 16\n        assert int(dut.count.value) == model\n    dut.up.value = 0\n    for _ in range(20):\n        await FallingEdge(dut.clk)\n        model = (model - 1) % 16\n        assert int(dut.count.value) == model\n\n\n@cocotb.test()\nasync def test_R3_hold(dut):\n    await start(dut)\n    dut.en.value = 1\n    for _ in range(3):\n        await FallingEdge(dut.clk)\n    held = int(dut.count.value)\n    dut.en.value = 0\n    for _ in range(4):\n        await FallingEdge(dut.clk)\n        assert int(dut.count.value) == held\n\n\n@cocotb.test()\nasync def test_R4_wrap_flag(dut):\n    await start(dut)\n    random.seed(7)\n    model = 0\n    for _ in range(300):\n        en, up = random.randint(0, 1), random.randint(0, 1)\n        dut.en.value, dut.up.value = en, up\n        await RisingEdge(dut.clk)\n        await FallingEdge(dut.clk)\n        if en:\n            model = (model + (1 if up else -1)) % 16\n        assert int(dut.count.value) == model\n        exp = 1 if en and ((up and model == 15) or ((not up) and model == 0)) else 0\n        assert int(dut.wrap.value) == exp\n",
+  "score": {
+    "compiles": true,
+    "golden_pass": true,
+    "golden_seeds_passed": 3,
+    "kill_rate": 1.0,
+    "killed": 56,
+    "distinguishable": 56,
+    "equivalent": 4,
+    "invalid": 0,
+    "note": ""
+  },
+  "ledger": {},
+  "seconds": 8.306276999996044
+}
