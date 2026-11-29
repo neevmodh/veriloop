@@ -1,6 +1,7 @@
 {
   "problem": "counter",
   "system": "ref",
+  "kind": "generate",
   "status": "ok",
   "error": "",
   "plan": null,
@@ -16,8 +17,1032 @@
     "equivalent": 1,
     "invalid": 0,
     "inconclusive": 0,
-    "note": ""
+    "note": "",
+    "per_mutant": [
+      {
+        "id": 0,
+        "category": "arith",
+        "operator": "-\u2192+",
+        "line": 15,
+        "original": "else    count <= count - 4'd1;",
+        "mutated": "else    count <= count + 4'd1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 1
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 1
+              },
+              "gold": {
+                "count": 15,
+                "wrap": 1
+              },
+              "bug": {
+                "count": 1,
+                "wrap": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "count",
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_count_and_wrap",
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 1,
+        "category": "cond",
+        "operator": "if (c)\u2192if (!c)",
+        "line": 11,
+        "original": "if (rst)",
+        "mutated": "if (!(rst))",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 1
+              },
+              "bug": {
+                "count": "x",
+                "wrap": "x"
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "count",
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_count_and_wrap",
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 2,
+        "category": "const",
+        "operator": "4'd0\u21924'd15",
+        "line": 12,
+        "original": "count <= 4'd0;",
+        "mutated": "count <= 4'd15;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": "x"
+              },
+              "bug": {
+                "count": "x",
+                "wrap": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "en": 0,
+                "up": 1
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 15,
+                "wrap": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "count"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_count_and_wrap",
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 3,
+        "category": "logic",
+        "operator": "&&\u2192||",
+        "line": 9,
+        "original": "assign wrap = en && ((up && count == 4'd15) || (!up && count == 4'd0));",
+        "mutated": "assign wrap = en && ((up || count == 4'd15) || (!up && count == 4'd0));",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 1
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 4,
+        "category": "rel",
+        "operator": "==\u2192!=",
+        "line": 9,
+        "original": "assign wrap = en && ((up && count == 4'd15) || (!up && count == 4'd0));",
+        "mutated": "assign wrap = en && ((up && count != 4'd15) || (!up && count == 4'd0));",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 1
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 5,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 14,
+        "original": "if (up) count <= count + 4'd1;",
+        "mutated": "if (up) ;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": "x"
+              },
+              "bug": {
+                "count": "x",
+                "wrap": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "en": 1,
+                "up": 1
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 1,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 1
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "count",
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_count_and_wrap",
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 6,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 12,
+        "original": "count <= 4'd0;",
+        "mutated": "count <= '0;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 7,
+        "category": "const",
+        "operator": "4'd15\u21924'd0",
+        "line": 9,
+        "original": "assign wrap = en && ((up && count == 4'd15) || (!up && count == 4'd0));",
+        "mutated": "assign wrap = en && ((up && count == 4'd0) || (!up && count == 4'd0));",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": "x"
+              },
+              "bug": {
+                "count": "x",
+                "wrap": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 1
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 1
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 1
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 8,
+        "category": "logic",
+        "operator": "&&\u2192||",
+        "line": 9,
+        "original": "assign wrap = en && ((up && count == 4'd15) || (!up && count == 4'd0));",
+        "mutated": "assign wrap = en || ((up && count == 4'd15) || (!up && count == 4'd0));",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": "x"
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 1
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 1
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 1
+              },
+              "gold": {
+                "count": 15,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 15,
+                "wrap": 1
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 9,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 15,
+        "original": "else    count <= count - 4'd1;",
+        "mutated": "else    count <= '0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 1
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 1
+              },
+              "gold": {
+                "count": 15,
+                "wrap": 1
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "count",
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_count_and_wrap",
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 10,
+        "category": "const",
+        "operator": "4'd0\u21924'd1",
+        "line": 12,
+        "original": "count <= 4'd0;",
+        "mutated": "count <= 4'd1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 1
+              },
+              "bug": {
+                "count": 1,
+                "wrap": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "count",
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_count_and_wrap",
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 11,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 9,
+        "original": "assign wrap = en && ((up && count == 4'd15) || (!up && count == 4'd0));",
+        "mutated": "assign wrap = '0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 1
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 12,
+        "category": "const",
+        "operator": "4'd1\u21924'd0",
+        "line": 14,
+        "original": "if (up) count <= count + 4'd1;",
+        "mutated": "if (up) count <= count + 4'd0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "en": 1,
+                "up": 1
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "en": 1,
+                "up": 1
+              },
+              "gold": {
+                "count": 1,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "count"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_count_and_wrap",
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 13,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 14,
+        "original": "if (up) count <= count + 4'd1;",
+        "mutated": "if (up) count <= '0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "en": 1,
+                "up": 1
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 1,
+                "wrap": 0
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 1
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "count",
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_count_and_wrap",
+          "test_R4_wrap_flag"
+        ]
+      },
+      {
+        "id": 14,
+        "category": "const",
+        "operator": "4'd0\u21924'd1",
+        "line": 9,
+        "original": "assign wrap = en && ((up && count == 4'd15) || (!up && count == 4'd0));",
+        "mutated": "assign wrap = en && ((up && count == 4'd15) || (!up && count == 4'd1));",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "en": 0,
+                "up": 0
+              },
+              "gold": {
+                "count": "x",
+                "wrap": 0
+              },
+              "bug": {
+                "count": "x",
+                "wrap": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 1,
+                "en": 1,
+                "up": 0
+              },
+              "gold": {
+                "count": 0,
+                "wrap": 1
+              },
+              "bug": {
+                "count": 0,
+                "wrap": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "wrap"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "en",
+            "up"
+          ],
+          "outputs": [
+            "count",
+            "wrap"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R4_wrap_flag"
+        ]
+      }
+    ]
   },
   "ledger": {},
-  "seconds": 2.7913065000320785
+  "seconds": 3.5525774170528166
 }

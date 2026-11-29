@@ -215,7 +215,12 @@ def rescore(rid: str, body: Rescore):
         raise HTTPException(400, f"syntax error on line {e.lineno}: {e.msg}")
     work = RUNS / rid
     prob = Problem(r["title"], work, r["top"], r["spec"], work / "golden.v", "user")
-    held = get_mutants(prob, "heldout", 60, work / "pipeline" / "mutants")
+    if r.get("kind") == "audit":  # same bug set as the original audit (both halves) so before/after is comparable
+        held = get_mutants(prob, "train", 60, work / "pipeline" / "mutants") + get_mutants(prob, "heldout", 60, work / "pipeline" / "mutants")
+        for i, m in enumerate(held):
+            m.id = i
+    else:
+        held = get_mutants(prob, "heldout", 60, work / "pipeline" / "mutants")
     sc = score_testbench(prob, body.source, work / "edited", held)
     return sc.as_dict(full=True)
 

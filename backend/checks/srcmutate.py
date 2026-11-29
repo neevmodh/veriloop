@@ -88,6 +88,7 @@ def candidates(src: str) -> list[Cand]:
     out: list[Cand] = []
     paren = bracket = 0
     in_decl, decl_depth = False, 0
+    for_paren: int | None = None  # paren depth inside a for/while header: never mutate loop control
     prev: Tok | None = None
     i = 0
     n = len(toks)
@@ -106,7 +107,12 @@ def candidates(src: str) -> list[Cand]:
             bracket += 1
         elif t.text == "]":
             bracket -= 1
-        active = not in_decl and bracket == 0 and t.text not in "[]"
+        if t.text == "(" and prev is not None and prev.kind == "ident" and prev.text in ("for", "while"):
+            for_paren = paren  # depth just inside the loop header's opening parenthesis
+        if for_paren is not None and paren < for_paren:
+            for_paren = None
+        in_loop_header = for_paren is not None and paren >= for_paren
+        active = not in_decl and bracket == 0 and t.text not in "[]" and not in_loop_header
         binary_ctx = prev is not None and (prev.kind in OPERAND_END or prev.text in (")", "]"))
         if active and t.kind == "op":
             x = t.text

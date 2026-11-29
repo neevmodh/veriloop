@@ -1,6 +1,7 @@
 {
   "problem": "fifo",
   "system": "ref",
+  "kind": "generate",
   "status": "ok",
   "error": "",
   "plan": null,
@@ -16,8 +17,2285 @@
     "equivalent": 2,
     "invalid": 0,
     "inconclusive": 0,
-    "note": ""
+    "note": "",
+    "per_mutant": [
+      {
+        "id": 0,
+        "category": "arith",
+        "operator": "+\u2192-",
+        "line": 27,
+        "original": "rptr <= rptr + 4'd1;",
+        "mutated": "rptr <= rptr - 4'd1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 4,
+          "diff_outputs": [
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 1,
+        "category": "cond",
+        "operator": "if (c)\u2192if (!c)",
+        "line": 21,
+        "original": "if (wr_en && !full) begin",
+        "mutated": "if (!(wr_en && !full)) begin",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 2,
+        "category": "const",
+        "operator": "4'd0\u21924'd15",
+        "line": 18,
+        "original": "rptr <= 4'd0;",
+        "mutated": "rptr <= 4'd15;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 3,
+        "category": "logic",
+        "operator": "&&\u2192||",
+        "line": 21,
+        "original": "if (wr_en && !full) begin",
+        "mutated": "if (wr_en || !full) begin",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 4,
+        "category": "rel",
+        "operator": "==\u2192!=",
+        "line": 14,
+        "original": "assign full  = ((wptr - rptr) == 4'd8);",
+        "mutated": "assign full  = ((wptr - rptr) != 4'd8);",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 1,
+                "empty": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "full"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 5,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 18,
+        "original": "rptr <= 4'd0;",
+        "mutated": ";",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 4
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": "x",
+                "empty": "x"
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "full",
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 6,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 14,
+        "original": "assign full  = ((wptr - rptr) == 4'd8);",
+        "mutated": "assign full  = '0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": 0,
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 2
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 3
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 7,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 8,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 255
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 9,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 2
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 10,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 2,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 2,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 11,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 2,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 2,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 12,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 2,
+                "full": 1,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 2,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 12,
+          "diff_outputs": [
+            "full"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_fill_and_overflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 7,
+        "category": "const",
+        "operator": "8'd0\u21928'd1",
+        "line": 19,
+        "original": "dout <= 8'd0;",
+        "mutated": "dout <= 8'd1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 1,
+                "full": 0,
+                "empty": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "dout"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 8,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 26,
+        "original": "dout <= mem[rptr[2:0]];",
+        "mutated": ";",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 128
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 128,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 4,
+          "diff_outputs": [
+            "dout"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 9,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 17,
+        "original": "wptr <= 4'd0;",
+        "mutated": "wptr <= '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 1,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 10,
+        "category": "const",
+        "operator": "4'd8\u21924'd9",
+        "line": 14,
+        "original": "assign full  = ((wptr - rptr) == 4'd8);",
+        "mutated": "assign full  = ((wptr - rptr) == 4'd9);",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 51
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 48
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 1
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 247
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 163
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 7,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 8,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 9,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 10,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 11,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 12,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 16
+              },
+              "gold": {
+                "dout": 0,
+                "full": 1,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 12,
+          "diff_outputs": [
+            "full"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_fill_and_overflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 11,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 17,
+        "original": "wptr <= 4'd0;",
+        "mutated": ";",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 2
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": "x",
+                "empty": "x"
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "full",
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 12,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 23,
+        "original": "wptr <= wptr + 4'd1;",
+        "mutated": "wptr <= '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 4,
+          "diff_outputs": [
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 13,
+        "category": "const",
+        "operator": "4'd1\u21924'd2",
+        "line": 23,
+        "original": "wptr <= wptr + 4'd1;",
+        "mutated": "wptr <= wptr + 4'd2;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 16
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 18
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 16,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 16,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 1,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 18,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": "xx",
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "dout"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 14,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 19,
+        "original": "dout <= 8'd0;",
+        "mutated": "dout <= '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 255,
+                "full": 0,
+                "empty": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "dout"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 15,
+        "category": "const",
+        "operator": "4'd1\u21924'd2",
+        "line": 27,
+        "original": "rptr <= rptr + 4'd1;",
+        "mutated": "rptr <= rptr + 4'd2;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 128
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 16,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 18,
+        "original": "rptr <= 4'd0;",
+        "mutated": "rptr <= '0;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 17,
+        "category": "const",
+        "operator": "4'd1\u21924'd0",
+        "line": 27,
+        "original": "rptr <= rptr + 4'd1;",
+        "mutated": "rptr <= rptr + 4'd0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 160
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 160,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 160,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 160,
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 5,
+          "diff_outputs": [
+            "dout"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 18,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 19,
+        "original": "dout <= 8'd0;",
+        "mutated": "dout <= '0;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 19,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 26,
+        "original": "dout <= mem[rptr[2:0]];",
+        "mutated": "dout <= '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 255,
+                "full": 0,
+                "empty": 1
+              }
+            }
+          ],
+          "first_diff_step": 4,
+          "diff_outputs": [
+            "dout"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset",
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 20,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 27,
+        "original": "rptr <= rptr + 4'd1;",
+        "mutated": "rptr <= '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "wr_en": 0,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              },
+              "bug": {
+                "dout": "xx",
+                "full": "x",
+                "empty": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "wr_en": 1,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "wr_en": 0,
+                "rd_en": 1,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              },
+              "bug": {
+                "dout": 0,
+                "full": 0,
+                "empty": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 1,
+                "wr_en": 1,
+                "rd_en": 0,
+                "din": 0
+              },
+              "gold": {
+                "dout": 0,
+                "full": 0,
+                "empty": 1
+              },
+              "bug": {
+                "dout": "xx",
+                "full": 0,
+                "empty": 0
+              }
+            }
+          ],
+          "first_diff_step": 5,
+          "diff_outputs": [
+            "dout",
+            "empty"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "wr_en",
+            "rd_en",
+            "din"
+          ],
+          "outputs": [
+            "dout",
+            "full",
+            "empty"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_fill_and_overflow",
+          "test_R4_underflow",
+          "test_R6_simultaneous",
+          "test_random_vs_model"
+        ]
+      }
+    ]
   },
   "ledger": {},
-  "seconds": 10.810475834005047
+  "seconds": 6.554048917023465
 }

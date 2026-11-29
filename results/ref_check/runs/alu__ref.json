@@ -1,6 +1,7 @@
 {
   "problem": "alu",
   "system": "ref",
+  "kind": "generate",
   "status": "ok",
   "error": "",
   "plan": null,
@@ -16,8 +17,2632 @@
     "equivalent": 3,
     "invalid": 0,
     "inconclusive": 0,
-    "note": ""
+    "note": "",
+    "per_mutant": [
+      {
+        "id": 0,
+        "category": "const",
+        "operator": "1'b0\u21921'b1",
+        "line": 11,
+        "original": "carry = 1'b0;",
+        "mutated": "carry = 1'b1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 0,
+                "op": 0
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 32,
+                "b": 34,
+                "op": 5
+              },
+              "gold": {
+                "y": 128,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 128,
+                "zero": 0,
+                "carry": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "carry"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 1,
+        "category": "logic",
+        "operator": "^\u2192&",
+        "line": 18,
+        "original": "3'd4: y = a ^ b;",
+        "mutated": "3'd4: y = a & b;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 133,
+                "b": 126,
+                "op": 2
+              },
+              "gold": {
+                "y": 4,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 4,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 0,
+                "b": 0,
+                "op": 1
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "a": 0,
+                "b": 1,
+                "op": 4
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "y",
+            "zero"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 2,
+        "category": "rel",
+        "operator": "<\u2192>",
+        "line": 15,
+        "original": "3'd1: begin y = a - b; carry = (a < b); end",
+        "mutated": "3'd1: begin y = a - b; carry = (a > b); end",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 160,
+                "b": 37,
+                "op": 4
+              },
+              "gold": {
+                "y": 133,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 133,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 19,
+                "b": 16,
+                "op": 1
+              },
+              "gold": {
+                "y": 3,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 3,
+                "zero": 0,
+                "carry": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "carry"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 3,
+        "category": "shift",
+        "operator": ">>\u2192<<",
+        "line": 20,
+        "original": "3'd6: y = a >> b[2:0];",
+        "mutated": "3'd6: y = a << b[2:0];",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 3,
+              "in": {
+                "a": 189,
+                "b": 4,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "a": 3,
+                "b": 182,
+                "op": 2
+              },
+              "gold": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "a": 57,
+                "b": 242,
+                "op": 5
+              },
+              "gold": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "a": 201,
+                "b": 158,
+                "op": 0
+              },
+              "gold": {
+                "y": 103,
+                "zero": 0,
+                "carry": 1
+              },
+              "bug": {
+                "y": 103,
+                "zero": 0,
+                "carry": 1
+              }
+            },
+            {
+              "step": 7,
+              "in": {
+                "a": 76,
+                "b": 25,
+                "op": 3
+              },
+              "gold": {
+                "y": 93,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 93,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 8,
+              "in": {
+                "a": 181,
+                "b": 8,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 9,
+              "in": {
+                "a": 62,
+                "b": 80,
+                "op": 5
+              },
+              "gold": {
+                "y": 62,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 62,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 10,
+              "in": {
+                "a": 180,
+                "b": 17,
+                "op": 0
+              },
+              "gold": {
+                "y": 197,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 197,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 11,
+              "in": {
+                "a": 162,
+                "b": 161,
+                "op": 1
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 12,
+              "in": {
+                "a": 133,
+                "b": 194,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 13,
+              "in": {
+                "a": 96,
+                "b": 144,
+                "op": 0
+              },
+              "gold": {
+                "y": 240,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 240,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 14,
+              "in": {
+                "a": 17,
+                "b": 62,
+                "op": 6
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 64,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 14,
+          "diff_outputs": [
+            "y",
+            "zero"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 4,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 14,
+        "original": "3'd0: begin t = {1'b0, a} + {1'b0, b}; y = t[7:0]; carry = t[8]; end",
+        "mutated": "3'd0: begin t = {1'b0, a} + {1'b0, b}; ; carry = t[8]; end",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 140,
+                "op": 2
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 92,
+                "b": 123,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "a": 189,
+                "b": 4,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "a": 3,
+                "b": 182,
+                "op": 2
+              },
+              "gold": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "a": 57,
+                "b": 242,
+                "op": 5
+              },
+              "gold": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "a": 201,
+                "b": 158,
+                "op": 0
+              },
+              "gold": {
+                "y": 103,
+                "zero": 0,
+                "carry": 1
+              },
+              "bug": {
+                "y": 228,
+                "zero": 0,
+                "carry": 1
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "y"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 5,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 15,
+        "original": "3'd1: begin y = a - b; carry = (a < b); end",
+        "mutated": "3'd1: begin y = a - b; carry = '1; end",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 192,
+                "b": 226,
+                "op": 5
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 0,
+                "b": 0,
+                "op": 1
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "carry"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 6,
+        "category": "const",
+        "operator": "3'd4\u21923'd5",
+        "line": 18,
+        "original": "3'd4: y = a ^ b;",
+        "mutated": "3'd5: y = a ^ b;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 140,
+                "op": 2
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 92,
+                "b": 123,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "a": 189,
+                "b": 4,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "a": 3,
+                "b": 182,
+                "op": 2
+              },
+              "gold": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "a": 57,
+                "b": 242,
+                "op": 5
+              },
+              "gold": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 203,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 5,
+          "diff_outputs": [
+            "y"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 7,
+        "category": "rel",
+        "operator": "<\u2192>",
+        "line": 21,
+        "original": "3'd7: y = {7'd0, (a < b)};",
+        "mutated": "3'd7: y = {7'd0, (a > b)};",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 140,
+                "op": 2
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 92,
+                "b": 123,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "y",
+            "zero"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 8,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 11,
+        "original": "carry = 1'b0;",
+        "mutated": ";",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 140,
+                "op": 2
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 92,
+                "b": 123,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": "x"
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "carry"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 9,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 11,
+        "original": "carry = 1'b0;",
+        "mutated": "carry = '0;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 10,
+        "category": "const",
+        "operator": "3'd4\u21923'd3",
+        "line": 18,
+        "original": "3'd4: y = a ^ b;",
+        "mutated": "3'd3: y = a ^ b;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 7,
+              "in": {
+                "a": 76,
+                "b": 25,
+                "op": 3
+              },
+              "gold": {
+                "y": 93,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 93,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 8,
+              "in": {
+                "a": 181,
+                "b": 8,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 9,
+              "in": {
+                "a": 62,
+                "b": 80,
+                "op": 5
+              },
+              "gold": {
+                "y": 62,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 62,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 10,
+              "in": {
+                "a": 180,
+                "b": 17,
+                "op": 0
+              },
+              "gold": {
+                "y": 197,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 197,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 11,
+              "in": {
+                "a": 162,
+                "b": 161,
+                "op": 1
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 12,
+              "in": {
+                "a": 133,
+                "b": 194,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 13,
+              "in": {
+                "a": 96,
+                "b": 144,
+                "op": 0
+              },
+              "gold": {
+                "y": 240,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 240,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 14,
+              "in": {
+                "a": 17,
+                "b": 62,
+                "op": 6
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 15,
+              "in": {
+                "a": 162,
+                "b": 21,
+                "op": 5
+              },
+              "gold": {
+                "y": 64,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 64,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 16,
+              "in": {
+                "a": 125,
+                "b": 142,
+                "op": 0
+              },
+              "gold": {
+                "y": 11,
+                "zero": 0,
+                "carry": 1
+              },
+              "bug": {
+                "y": 11,
+                "zero": 0,
+                "carry": 1
+              }
+            },
+            {
+              "step": 17,
+              "in": {
+                "a": 25,
+                "b": 175,
+                "op": 2
+              },
+              "gold": {
+                "y": 9,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 9,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 18,
+              "in": {
+                "a": 222,
+                "b": 8,
+                "op": 4
+              },
+              "gold": {
+                "y": 214,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 9,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 18,
+          "diff_outputs": [
+            "y"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 11,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 14,
+        "original": "3'd0: begin t = {1'b0, a} + {1'b0, b}; y = t[7:0]; carry = t[8]; end",
+        "mutated": "3'd0: begin t = {1'b0, a} + {1'b0, b}; y = t[7:0]; ; end",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 16,
+                "b": 249,
+                "op": 6
+              },
+              "gold": {
+                "y": 8,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 8,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 6,
+                "b": 251,
+                "op": 0
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 1
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "carry"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 12,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 14,
+        "original": "3'd0: begin t = {1'b0, a} + {1'b0, b}; y = t[7:0]; carry = t[8]; end",
+        "mutated": "3'd0: begin t = '0; y = t[7:0]; carry = t[8]; end",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 2,
+                "b": 2,
+                "op": 0
+              },
+              "gold": {
+                "y": 4,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 4,
+                "b": 1,
+                "op": 6
+              },
+              "gold": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "a": 132,
+                "b": 51,
+                "op": 0
+              },
+              "gold": {
+                "y": 183,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "y",
+            "zero"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 13,
+        "category": "const",
+        "operator": "3'd5\u21923'd6",
+        "line": 19,
+        "original": "3'd5: y = a << b[2:0];",
+        "mutated": "3'd6: y = a << b[2:0];",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 140,
+                "op": 2
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 92,
+                "b": 123,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "a": 189,
+                "b": 4,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "a": 3,
+                "b": 182,
+                "op": 2
+              },
+              "gold": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "a": 57,
+                "b": 242,
+                "op": 5
+              },
+              "gold": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 5,
+          "diff_outputs": [
+            "y"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 14,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 14,
+        "original": "3'd0: begin t = {1'b0, a} + {1'b0, b}; y = t[7:0]; carry = t[8]; end",
+        "mutated": "3'd0: begin t = '1; y = t[7:0]; carry = t[8]; end",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 69,
+                "b": 93,
+                "op": 4
+              },
+              "gold": {
+                "y": 24,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 24,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 5,
+                "b": 74,
+                "op": 6
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "a": 0,
+                "b": 0,
+                "op": 0
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 255,
+                "zero": 0,
+                "carry": 1
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 15,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 14,
+        "original": "3'd0: begin t = {1'b0, a} + {1'b0, b}; y = t[7:0]; carry = t[8]; end",
+        "mutated": "3'd0: begin t = {1'b0, a} + {1'b0, b}; y = t[7:0]; carry = '0; end",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 140,
+                "op": 2
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 92,
+                "b": 123,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "a": 189,
+                "b": 4,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "a": 3,
+                "b": 182,
+                "op": 2
+              },
+              "gold": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "a": 57,
+                "b": 242,
+                "op": 5
+              },
+              "gold": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "a": 201,
+                "b": 158,
+                "op": 0
+              },
+              "gold": {
+                "y": 103,
+                "zero": 0,
+                "carry": 1
+              },
+              "bug": {
+                "y": 103,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "carry"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 16,
+        "category": "const",
+        "operator": "3'd6\u21923'd7",
+        "line": 20,
+        "original": "3'd6: y = a >> b[2:0];",
+        "mutated": "3'd7: y = a >> b[2:0];",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 140,
+                "op": 2
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 92,
+                "b": 123,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 11,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "y"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 17,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 12,
+        "original": "t = 9'd0;",
+        "mutated": "t = '0;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 18,
+        "category": "const",
+        "operator": "9'd0\u21929'd1",
+        "line": 12,
+        "original": "t = 9'd0;",
+        "mutated": "t = 9'd1;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 19,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 24,
+        "original": "assign zero = (y == 8'd0);",
+        "mutated": "assign zero = '0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 8,
+                "b": 253,
+                "op": 0
+              },
+              "gold": {
+                "y": 5,
+                "zero": 0,
+                "carry": 1
+              },
+              "bug": {
+                "y": 5,
+                "zero": 0,
+                "carry": 1
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 0,
+                "b": 0,
+                "op": 0
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "zero"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 20,
+        "category": "const",
+        "operator": "3'd6\u21923'd5",
+        "line": 20,
+        "original": "3'd6: y = a >> b[2:0];",
+        "mutated": "3'd5: y = a >> b[2:0];",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 3,
+              "in": {
+                "a": 189,
+                "b": 4,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "a": 3,
+                "b": 182,
+                "op": 2
+              },
+              "gold": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "a": 57,
+                "b": 242,
+                "op": 5
+              },
+              "gold": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 228,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "a": 201,
+                "b": 158,
+                "op": 0
+              },
+              "gold": {
+                "y": 103,
+                "zero": 0,
+                "carry": 1
+              },
+              "bug": {
+                "y": 103,
+                "zero": 0,
+                "carry": 1
+              }
+            },
+            {
+              "step": 7,
+              "in": {
+                "a": 76,
+                "b": 25,
+                "op": 3
+              },
+              "gold": {
+                "y": 93,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 93,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 8,
+              "in": {
+                "a": 181,
+                "b": 8,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 9,
+              "in": {
+                "a": 62,
+                "b": 80,
+                "op": 5
+              },
+              "gold": {
+                "y": 62,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 62,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 10,
+              "in": {
+                "a": 180,
+                "b": 17,
+                "op": 0
+              },
+              "gold": {
+                "y": 197,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 197,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 11,
+              "in": {
+                "a": 162,
+                "b": 161,
+                "op": 1
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 12,
+              "in": {
+                "a": 133,
+                "b": 194,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 13,
+              "in": {
+                "a": 96,
+                "b": 144,
+                "op": 0
+              },
+              "gold": {
+                "y": 240,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 240,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 14,
+              "in": {
+                "a": 17,
+                "b": 62,
+                "op": 6
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 240,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 14,
+          "diff_outputs": [
+            "y",
+            "zero"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 21,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 14,
+        "original": "3'd0: begin t = {1'b0, a} + {1'b0, b}; y = t[7:0]; carry = t[8]; end",
+        "mutated": "3'd0: begin t = {1'b0, a} + {1'b0, b}; y = t[7:0]; carry = '1; end",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 136,
+                "b": 122,
+                "op": 0
+              },
+              "gold": {
+                "y": 2,
+                "zero": 0,
+                "carry": 1
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 1
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 0,
+                "b": 0,
+                "op": 0
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "carry"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 22,
+        "category": "const",
+        "operator": "7'd0\u21927'd127",
+        "line": 21,
+        "original": "3'd7: y = {7'd0, (a < b)};",
+        "mutated": "3'd7: y = {7'd127, (a < b)};",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 25,
+                "b": 19,
+                "op": 0
+              },
+              "gold": {
+                "y": 44,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 44,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 0,
+                "b": 0,
+                "op": 0
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "a": 0,
+                "b": 1,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 255,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "y"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 23,
+        "category": "const",
+        "operator": "7'd0\u21927'd1",
+        "line": 21,
+        "original": "3'd7: y = {7'd0, (a < b)};",
+        "mutated": "3'd7: y = {7'd1, (a < b)};",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 229,
+                "b": 2,
+                "op": 5
+              },
+              "gold": {
+                "y": 148,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 148,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 36,
+                "b": 32,
+                "op": 7
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "y",
+            "zero"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 24,
+        "category": "const",
+        "operator": "3'd3\u21923'd4",
+        "line": 17,
+        "original": "3'd3: y = a | b;",
+        "mutated": "3'd4: y = a | b;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 140,
+                "op": 2
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 92,
+                "b": 123,
+                "op": 7
+              },
+              "gold": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "a": 189,
+                "b": 4,
+                "op": 3
+              },
+              "gold": {
+                "y": 189,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 1,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "y"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 25,
+        "category": "const",
+        "operator": "8'd0\u21928'd255",
+        "line": 24,
+        "original": "assign zero = (y == 8'd0);",
+        "mutated": "assign zero = (y == 8'd255);",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 0,
+                "b": 2,
+                "op": 0
+              },
+              "gold": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 2,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 0,
+                "b": 0,
+                "op": 7
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "zero"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 26,
+        "category": "const",
+        "operator": "8'd0\u21928'd1",
+        "line": 24,
+        "original": "assign zero = (y == 8'd0);",
+        "mutated": "assign zero = (y == 8'd1);",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "a": 17,
+                "b": 63,
+                "op": 2
+              },
+              "gold": {
+                "y": 17,
+                "zero": 0,
+                "carry": 0
+              },
+              "bug": {
+                "y": 17,
+                "zero": 0,
+                "carry": 0
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "a": 32,
+                "b": 24,
+                "op": 2
+              },
+              "gold": {
+                "y": 0,
+                "zero": 1,
+                "carry": 0
+              },
+              "bug": {
+                "y": 0,
+                "zero": 0,
+                "carry": 0
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "zero"
+          ],
+          "clock": null,
+          "inputs": [
+            "a",
+            "b",
+            "op"
+          ],
+          "outputs": [
+            "y",
+            "zero",
+            "carry"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_R2_ops_directed",
+          "test_R3_zero_flag",
+          "test_R4_carry",
+          "test_random_vs_model"
+        ]
+      }
+    ]
   },
   "ledger": {},
-  "seconds": 3.9147837919881567
+  "seconds": 5.843786333978642
 }

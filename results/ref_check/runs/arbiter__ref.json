@@ -1,6 +1,7 @@
 {
   "problem": "arbiter",
   "system": "ref",
+  "kind": "generate",
   "status": "ok",
   "error": "",
   "plan": null,
@@ -11,13 +12,1722 @@
     "golden_pass": true,
     "golden_seeds_passed": 3,
     "kill_rate": 1.0,
-    "killed": 25,
-    "distinguishable": 25,
-    "equivalent": 3,
+    "killed": 20,
+    "distinguishable": 20,
+    "equivalent": 4,
     "invalid": 0,
     "inconclusive": 0,
-    "note": ""
+    "note": "",
+    "per_mutant": [
+      {
+        "id": 0,
+        "category": "cond",
+        "operator": "if (c)\u2192if (!c)",
+        "line": 23,
+        "original": "if (rst) begin",
+        "mutated": "if (!(rst)) begin",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 12
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 10
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 1,
+        "category": "const",
+        "operator": "2'd0\u21922'd3",
+        "line": 14,
+        "original": "ng = 4'b0000; nl = last; found = 1'b0; idx = 2'd0;",
+        "mutated": "ng = 4'b0000; nl = last; found = 1'b0; idx = 2'd3;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 2,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 14,
+        "original": "ng = 4'b0000; nl = last; found = 1'b0; idx = 2'd0;",
+        "mutated": "ng = 4'b0000; ; found = 1'b0; idx = 2'd0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 9,
+              "in": {
+                "rst": 0,
+                "req": 3
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 4
+              }
+            },
+            {
+              "step": 10,
+              "in": {
+                "rst": 0,
+                "req": 3
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 1
+              }
+            },
+            {
+              "step": 11,
+              "in": {
+                "rst": 0,
+                "req": 6
+              },
+              "gold": {
+                "grant": 2
+              },
+              "bug": {
+                "grant": 2
+              }
+            },
+            {
+              "step": 12,
+              "in": {
+                "rst": 0,
+                "req": 10
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 4
+              }
+            },
+            {
+              "step": 13,
+              "in": {
+                "rst": 0,
+                "req": 9
+              },
+              "gold": {
+                "grant": 8
+              },
+              "bug": {
+                "grant": 8
+              }
+            },
+            {
+              "step": 14,
+              "in": {
+                "rst": 0,
+                "req": 2
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 1
+              }
+            },
+            {
+              "step": 15,
+              "in": {
+                "rst": 0,
+                "req": 13
+              },
+              "gold": {
+                "grant": 2
+              },
+              "bug": {
+                "grant": 2
+              }
+            },
+            {
+              "step": 16,
+              "in": {
+                "rst": 0,
+                "req": 9
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 4
+              }
+            },
+            {
+              "step": 17,
+              "in": {
+                "rst": 0,
+                "req": 14
+              },
+              "gold": {
+                "grant": 8
+              },
+              "bug": {
+                "grant": 8
+              }
+            },
+            {
+              "step": 18,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 2
+              },
+              "bug": {
+                "grant": 2
+              }
+            },
+            {
+              "step": 19,
+              "in": {
+                "rst": 0,
+                "req": 12
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 20,
+              "in": {
+                "rst": 0,
+                "req": 9
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 8
+              }
+            }
+          ],
+          "first_diff_step": 20,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 3,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 14,
+        "original": "ng = 4'b0000; nl = last; found = 1'b0; idx = 2'd0;",
+        "mutated": "ng = 4'b0000; nl = last; found = '0; idx = 2'd0;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 4,
+        "category": "const",
+        "operator": "4'b0000\u21924'b1111",
+        "line": 24,
+        "original": "grant <= 4'b0000;",
+        "mutated": "grant <= 4'b1111;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 4
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 1,
+                "req": 4
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 15
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority"
+        ]
+      },
+      {
+        "id": 5,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 24,
+        "original": "grant <= 4'b0000;",
+        "mutated": ";",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 4
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 12
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": "x"
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority"
+        ]
+      },
+      {
+        "id": 6,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 18,
+        "original": "ng[idx] = 1'b1; nl = idx; found = 1'b1;",
+        "mutated": "ng[idx] = 1'b1; nl = idx; found = '0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 3
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 3
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 7,
+        "category": "const",
+        "operator": "2'd3\u21922'd0",
+        "line": 25,
+        "original": "last  <= 2'd3;",
+        "mutated": "last  <= 2'd0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 13
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 4
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 8,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 16,
+        "original": "idx = last + i[1:0];",
+        "mutated": ";",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 4
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 9,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 18,
+        "original": "ng[idx] = 1'b1; nl = idx; found = 1'b1;",
+        "mutated": "ng[idx] = 1'b1; nl = '1; found = 1'b1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 8
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 1
+              },
+              "gold": {
+                "grant": 8
+              },
+              "bug": {
+                "grant": 8
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "req": 3
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 1
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "req": 10
+              },
+              "gold": {
+                "grant": 2
+              },
+              "bug": {
+                "grant": 1
+              }
+            }
+          ],
+          "first_diff_step": 5,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 10,
+        "category": "const",
+        "operator": "4'b0000\u21924'b1",
+        "line": 14,
+        "original": "ng = 4'b0000; nl = last; found = 1'b0; idx = 2'd0;",
+        "mutated": "ng = 4'b1; nl = last; found = 1'b0; idx = 2'd0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 2
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 8
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "req": 1
+              },
+              "gold": {
+                "grant": 8
+              },
+              "bug": {
+                "grant": 9
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 11,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 28,
+        "original": "last  <= nl;",
+        "mutated": ";",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 6
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "req": 15
+              },
+              "gold": {
+                "grant": 2
+              },
+              "bug": {
+                "grant": 2
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "req": 10
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 1
+              }
+            }
+          ],
+          "first_diff_step": 5,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 12,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 14,
+        "original": "ng = 4'b0000; nl = last; found = 1'b0; idx = 2'd0;",
+        "mutated": "ng = '1; nl = last; found = 1'b0; idx = 2'd0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 4
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 15
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 13,
+        "category": "const",
+        "operator": "2'd3\u21922'd2",
+        "line": 25,
+        "original": "last  <= 2'd3;",
+        "mutated": "last  <= 2'd2;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 14
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "req": 1
+              },
+              "gold": {
+                "grant": 2
+              },
+              "bug": {
+                "grant": 8
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 14,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 18,
+        "original": "ng[idx] = 1'b1; nl = idx; found = 1'b1;",
+        "mutated": "ng[idx] = 1'b1; nl = idx; ;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 13
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 5
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 5
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 15,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 16,
+        "original": "idx = last + i[1:0];",
+        "mutated": "idx = '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 8
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 1
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 0
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 16,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 14,
+        "original": "ng = 4'b0000; nl = last; found = 1'b0; idx = 2'd0;",
+        "mutated": "; nl = last; found = 1'b0; idx = 2'd0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 12
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 10
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": "X"
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ],
+          "method": "random-simulation"
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 17,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 28,
+        "original": "last  <= nl;",
+        "mutated": "last  <= '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "req": 8
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "req": 6
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "req": 6
+              },
+              "gold": {
+                "grant": 2
+              },
+              "bug": {
+                "grant": 2
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 0,
+                "req": 1
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 2
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 18,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 14,
+        "original": "ng = 4'b0000; nl = last; found = 1'b0; idx = 2'd0;",
+        "mutated": "ng = 4'b0000; nl = last; found = 1'b0; idx = '1;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 19,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 14,
+        "original": "ng = 4'b0000; nl = last; found = 1'b0; idx = 2'd0;",
+        "mutated": "ng = 4'b0000; nl = '1; found = 1'b0; idx = 2'd0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 4
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 12
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 3
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 4
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 1
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "req": 5
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 4
+              },
+              "bug": {
+                "grant": 1
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 20,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 18,
+        "original": "ng[idx] = 1'b1; nl = idx; found = 1'b1;",
+        "mutated": "ng[idx] = 1'b1; nl = idx; found = '1;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 21,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 27,
+        "original": "grant <= ng;",
+        "mutated": "grant <= '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 1,
+                "req": 1
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 15
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 22,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 25,
+        "original": "last  <= 2'd3;",
+        "mutated": "last  <= '0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 13
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 4
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_priority",
+          "test_R2_R3_rotation",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 23,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 18,
+        "original": "ng[idx] = 1'b1; nl = idx; found = 1'b1;",
+        "mutated": "ng[idx] = 1'b1; nl = '0; found = 1'b1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "req": 0
+              },
+              "gold": {
+                "grant": "x"
+              },
+              "bug": {
+                "grant": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "req": 6
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "req": 9
+              },
+              "gold": {
+                "grant": 2
+              },
+              "bug": {
+                "grant": 2
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "req": 0
+              },
+              "gold": {
+                "grant": 8
+              },
+              "bug": {
+                "grant": 8
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "req": 7
+              },
+              "gold": {
+                "grant": 0
+              },
+              "bug": {
+                "grant": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 1,
+                "req": 4
+              },
+              "gold": {
+                "grant": 1
+              },
+              "bug": {
+                "grant": 2
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "grant"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "req"
+          ],
+          "outputs": [
+            "grant"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_R3_rotation",
+          "test_R4_idle_keeps_last",
+          "test_random_vs_model"
+        ]
+      }
+    ]
   },
   "ledger": {},
-  "seconds": 4.241654041979928
+  "seconds": 5.394685541978106
 }

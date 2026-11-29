@@ -1,6 +1,6 @@
 problem,kind,system,status,error,golden_pass,kill_rate,killed,distinguishable,equivalent_mutants,rounds,agnes_calls,cache_hits,retries,rate_limited,failures,prompt_tokens,completion_tokens,est_cost_usd,seconds
-alu,combinational,ref,ok,,True,1.0,24,24,3,0,0,0,0,0,0,0,0,0.0,3.9
-arbiter,sequential,ref,ok,,True,1.0,25,25,3,0,0,0,0,0,0,0,0,0.0,4.2
-counter,sequential,ref,ok,,True,1.0,14,14,1,0,0,0,0,0,0,0,0,0.0,2.8
-fifo,sequential,ref,ok,,True,1.0,19,19,2,0,0,0,0,0,0,0,0,0.0,10.8
-seqdet,sequential,ref,ok,,True,0.875,7,8,2,0,0,0,0,0,0,0,0,0.0,2.3
+alu,combinational,ref,ok,,True,1.0,24,24,3,0,0,0,0,0,0,0,0,0.0,5.8
+arbiter,sequential,ref,ok,,True,1.0,20,20,4,0,0,0,0,0,0,0,0,0.0,5.4
+counter,sequential,ref,ok,,True,1.0,14,14,1,0,0,0,0,0,0,0,0,0.0,3.6
+fifo,sequential,ref,ok,,True,1.0,19,19,2,0,0,0,0,0,0,0,0,0.0,6.6
+seqdet,sequential,ref,ok,,True,0.875,7,8,2,0,0,0,0,0,0,0,0,0.0,3.0

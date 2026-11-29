@@ -1,6 +1,7 @@
 {
   "problem": "seqdet",
   "system": "ref",
+  "kind": "generate",
   "status": "ok",
   "error": "",
   "plan": null,
@@ -16,8 +17,820 @@
     "equivalent": 2,
     "invalid": 0,
     "inconclusive": 0,
-    "note": ""
+    "note": "",
+    "per_mutant": [
+      {
+        "id": 0,
+        "category": "cond",
+        "operator": "if (c)\u2192if (!c)",
+        "line": 13,
+        "original": "end else if (valid) begin",
+        "mutated": "end else if (!(valid)) begin",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": "x"
+              },
+              "bug": {
+                "detect": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "valid": 0,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "valid": 0,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "valid": 0,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 1,
+                "valid": 1,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 1
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "detect"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "valid",
+            "din"
+          ],
+          "outputs": [
+            "detect"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R3_R4_basic_and_overlap",
+          "test_R2_valid_gating",
+          "test_R5_single_cycle_pulse",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 1,
+        "category": "const",
+        "operator": "4'b1011\u21924'b1010",
+        "line": 15,
+        "original": "detect <= ({sr, din} == 4'b1011);",
+        "mutated": "detect <= ({sr, din} == 4'b1010);",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": "x"
+              },
+              "bug": {
+                "detect": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 1
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "detect"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "valid",
+            "din"
+          ],
+          "outputs": [
+            "detect"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R3_R4_basic_and_overlap",
+          "test_R2_valid_gating",
+          "test_R5_single_cycle_pulse",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 2,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 14,
+        "original": "sr <= {sr[1:0], din};",
+        "mutated": ";",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": "x"
+              },
+              "bug": {
+                "detect": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": 1
+              },
+              "bug": {
+                "detect": 0
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "detect"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "valid",
+            "din"
+          ],
+          "outputs": [
+            "detect"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R3_R4_basic_and_overlap",
+          "test_R2_valid_gating",
+          "test_R5_single_cycle_pulse",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 3,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 14,
+        "original": "sr <= {sr[1:0], din};",
+        "mutated": "sr <= '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": "x"
+              },
+              "bug": {
+                "detect": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": 1
+              },
+              "bug": {
+                "detect": 0
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "detect"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "valid",
+            "din"
+          ],
+          "outputs": [
+            "detect"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R3_R4_basic_and_overlap",
+          "test_R2_valid_gating",
+          "test_R5_single_cycle_pulse",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 4,
+        "category": "const",
+        "operator": "1'b0\u21921'b1",
+        "line": 12,
+        "original": "detect <= 1'b0;",
+        "mutated": "detect <= 1'b1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": "x"
+              },
+              "bug": {
+                "detect": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 1
+              }
+            }
+          ],
+          "first_diff_step": 2,
+          "diff_outputs": [
+            "detect"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "valid",
+            "din"
+          ],
+          "outputs": [
+            "detect"
+          ]
+        },
+        "status": "survived",
+        "by": []
+      },
+      {
+        "id": 5,
+        "category": "stmt",
+        "operator": "delete assignment",
+        "line": 11,
+        "original": "sr <= 3'b000;",
+        "mutated": ";",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": "x"
+              },
+              "bug": {
+                "detect": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": "x"
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "detect"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "valid",
+            "din"
+          ],
+          "outputs": [
+            "detect"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R1_reset_clears_history",
+          "test_R3_R4_basic_and_overlap"
+        ]
+      },
+      {
+        "id": 6,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 14,
+        "original": "sr <= {sr[1:0], din};",
+        "mutated": "sr <= '0;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": "x"
+              },
+              "bug": {
+                "detect": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 4,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 5,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 1
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 6,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": 1
+              },
+              "bug": {
+                "detect": 0
+              }
+            }
+          ],
+          "first_diff_step": 6,
+          "diff_outputs": [
+            "detect"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "valid",
+            "din"
+          ],
+          "outputs": [
+            "detect"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R3_R4_basic_and_overlap",
+          "test_R2_valid_gating",
+          "test_R5_single_cycle_pulse",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 7,
+        "category": "stuck",
+        "operator": "rhs\u2192'1",
+        "line": 17,
+        "original": "detect <= 1'b0;",
+        "mutated": "detect <= '1;",
+        "distinguishable": true,
+        "trace": {
+          "steps": [
+            {
+              "step": 1,
+              "in": {
+                "rst": 1,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": "x"
+              },
+              "bug": {
+                "detect": "x"
+              }
+            },
+            {
+              "step": 2,
+              "in": {
+                "rst": 0,
+                "valid": 0,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 0
+              }
+            },
+            {
+              "step": 3,
+              "in": {
+                "rst": 0,
+                "valid": 1,
+                "din": 0
+              },
+              "gold": {
+                "detect": 0
+              },
+              "bug": {
+                "detect": 1
+              }
+            }
+          ],
+          "first_diff_step": 3,
+          "diff_outputs": [
+            "detect"
+          ],
+          "clock": "clk",
+          "inputs": [
+            "rst",
+            "valid",
+            "din"
+          ],
+          "outputs": [
+            "detect"
+          ]
+        },
+        "status": "killed",
+        "by": [
+          "test_R2_valid_gating",
+          "test_R5_single_cycle_pulse",
+          "test_random_vs_model"
+        ]
+      },
+      {
+        "id": 8,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 11,
+        "original": "sr <= 3'b000;",
+        "mutated": "sr <= '0;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      },
+      {
+        "id": 9,
+        "category": "stuck",
+        "operator": "rhs\u2192'0",
+        "line": 17,
+        "original": "detect <= 1'b0;",
+        "mutated": "detect <= '0;",
+        "distinguishable": false,
+        "trace": null,
+        "status": "equivalent_within_bound"
+      }
+    ]
   },
   "ledger": {},
-  "seconds": 2.2991634579957463
+  "seconds": 2.9703365840250626
 }

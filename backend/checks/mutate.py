@@ -81,6 +81,18 @@ def build(rtl: Path, top: str, workdir: Path, split: str, n: int, seed: int = 0,
         except (subprocess.TimeoutExpired, OSError):
             return m
         m.distinguishable = v.distinguishable
+        if v.distinguishable is False:
+            # Second opinion: a bounded proof can miss deep behaviour. If random simulation separates
+            # them, the mutant is a real bug and must not be silently excluded from the score.
+            try:
+                t = random_search(gold, m.path, top, P, workdir, steps=2000, seed=11)
+            except (subprocess.TimeoutExpired, OSError):
+                t = None
+            if t:
+                m.trace, m.distinguishable = t, True
+                m.meta["method"] = "random-simulation"
+                m.meta["bound_missed"] = True
+            return m
         if v.distinguishable is None:  # SAT cannot model it (latch, ...): differential simulation instead
             try:
                 m.trace = random_search(gold, m.path, top, P, workdir)

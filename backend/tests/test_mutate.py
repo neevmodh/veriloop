@@ -60,3 +60,12 @@ def test_build_classifies_and_replays_counterexamples(tmp_path):
 def test_combinational_design_uses_fallback_when_sat_cannot_model(tmp_path):
     ms = build(PROBS / "alu/golden.v", "alu", tmp_path, "heldout", 60)
     assert all(m.distinguishable is not None for m in ms)
+
+
+def test_loop_headers_are_never_mutated():
+    """`i = i - 1` in a for header would be an infinite loop: not a meaningful bug, and it hangs the tools."""
+    src = (PROBS / "arbiter/golden.v").read_text()
+    header = "for (i = 1; i <= 4; i = i + 1)"
+    assert header in src
+    for m in srcmutate.sample(src, "train", 200) + srcmutate.sample(src, "heldout", 200):
+        assert header in m.source, f"loop header was mutated: {m.operator}"

@@ -12,7 +12,8 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-DEPTH = 16
+DEPTH = 12
+PROOF_TIMEOUT = 10  # seconds per SAT call; a timeout is 'no verdict', handled by the simulation fallback
 
 
 @dataclass
@@ -101,7 +102,7 @@ sat -seq {depth} -set-init-zero{pin}{skip} -prove-asserts -show-inputs -dump_vcd
     sfile = workdir / f"_{mutant.stem}.ys"
     sfile.write_text(script)
     try:
-        p = subprocess.run(["yosys", "-s", sfile.name], cwd=workdir, capture_output=True, text=True, timeout=120)
+        p = subprocess.run(["yosys", "-s", sfile.name], cwd=workdir, capture_output=True, text=True, timeout=PROOF_TIMEOUT)
     except subprocess.TimeoutExpired:
         return Verdict(None)
     log = p.stdout + p.stderr
