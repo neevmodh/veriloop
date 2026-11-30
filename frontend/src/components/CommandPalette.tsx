@@ -61,7 +61,7 @@ export function CommandPalette() {
   return (
     <>
       <Command.Dialog open={open} onOpenChange={setOpen} label="Command palette" className="palette" overlayClassName="palette-overlay" contentClassName="palette-box">
-        <div className="palette-input"><Search size={16} aria-hidden="true" /><Command.Input placeholder="Search pages, runs, actions\u2026" autoFocus /></div>
+        <div className="palette-input"><Search size={16} aria-hidden="true" /><Command.Input placeholder={"Search pages, runs, actions\u2026"} autoFocus /></div>
         <Command.List>
           <Command.Empty>No results.</Command.Empty>
           <Command.Group heading="Go to">
