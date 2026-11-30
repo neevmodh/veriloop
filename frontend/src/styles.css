@@ -82,3 +82,12 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 .chip-control{position:absolute;z-index:2;bottom:20px;left:20px;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;background:#f7f8eff2;color:#263e31;border:1px solid #a3af9e;border-radius:24px;font:12px ui-monospace,monospace;cursor:pointer}
 .chip-control:hover{background:white}.chip-control:focus-visible{outline:2px solid #245846;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.chip-exhibit,.chip-control{animation:none;transition:none}}
+
+.chip-exhibit{position:relative}
+.chip-callouts{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
+.chip-callouts li{position:absolute;right:14px;max-width:46%;padding:6px 10px;border-left:2px solid #2f6b4f;background:rgba(250,250,243,.88);font-size:12px;line-height:1.3;opacity:0;transform:translateX(12px);transition:opacity .45s,transform .45s}
+.chip-callouts li b{display:block;font-size:12px;color:#1b3a2d}
+.chip-callouts li span{color:#55645b}
+.chip-callouts.on li{opacity:1;transform:none}
+.chip-callouts.on li:nth-child(2){transition-delay:.1s}.chip-callouts.on li:nth-child(3){transition-delay:.2s}
+@media (prefers-reduced-motion:reduce){.chip-callouts li{transition:none}}
