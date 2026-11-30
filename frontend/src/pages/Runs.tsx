@@ -9,7 +9,7 @@ import { ago } from "@/lib/utils";
 export function RunsTable({ limit }: { limit?: number }) {
   const { data = [], isLoading } = useQuery({ queryKey: ["runs"], queryFn: api.runs, refetchInterval: 5000 });
   const rows = limit ? data.slice(0, limit) : data;
-  if (isLoading) return <p className="text-sm text-muted">Loading…</p>;
+  if (isLoading) return <div className="space-y-3 py-2" aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-9 w-full" />)}</div>;
   if (!rows.length) return <p className="py-6 text-center text-sm text-muted">No runs yet. Generate or audit a testbench to get started.</p>;
   return (
     <div className="divide-y divide-line">

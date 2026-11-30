@@ -91,3 +91,24 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 .chip-callouts.on li{opacity:1;transform:none}
 .chip-callouts.on li:nth-child(2){transition-delay:.1s}.chip-callouts.on li:nth-child(3){transition-delay:.2s}
 @media (prefers-reduced-motion:reduce){.chip-callouts li{transition:none}}
+
+.skeleton{border-radius:8px;background:linear-gradient(90deg,#e4e8dd 25%,#f0f2ea 50%,#e4e8dd 75%);background-size:200% 100%;animation:sk 1.4s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.palette-overlay{position:fixed;inset:0;z-index:50;background:rgba(24,42,35,.35)}
+.palette-box{position:fixed;z-index:51;top:14vh;left:50%;transform:translateX(-50%);width:min(560px,92vw);background:#fffef7;border:1px solid #99a598;border-radius:12px;box-shadow:0 24px 60px -12px rgba(24,42,35,.45);overflow:hidden}
+.palette-input{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #cbd0c4;color:#526058}
+.palette-input input{flex:1;height:48px;border:0;outline:0;background:transparent;font-size:15px;color:#182a23}
+[cmdk-list]{max-height:min(420px,56vh);overflow:auto;padding:6px}
+[cmdk-group-heading]{padding:8px 10px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#526058}
+[cmdk-item]{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:7px;font-size:14px;cursor:pointer}
+[cmdk-item][data-selected=true]{background:#dceade}
+[cmdk-item] kbd,.help kbd{margin-left:auto;font:11px ui-monospace,monospace;color:#526058;border:1px solid #cbd0c4;border-radius:4px;padding:1px 6px;background:#f5f5ee}
+[cmdk-empty]{padding:18px;text-align:center;font-size:13px;color:#526058}
+.help{padding:20px}[role=presentation]>.help{position:absolute}.help h2{font-size:17px;font-weight:650;margin-bottom:12px}.help dl>div{display:flex;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid #e1e5da;font-size:13.5px}
+.help dt{min-width:200px}.help dt kbd{margin:0}.help .chip-control{position:static;margin-top:14px}
+.wave-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:2px 4px 8px;font-size:11px;color:#9494a6}
+.wave-bar button{border:1px solid #34343f;border-radius:6px;padding:2px 8px;color:#ececf2;background:#16161d;cursor:pointer;font:11px ui-monospace,monospace}
+.wave-bar button[aria-pressed=true]{background:#245846;border-color:#34d399}
+.heat-line{display:flex;gap:10px;font:12px/1.7 ui-monospace,monospace;padding:0 8px;border-radius:4px;cursor:default;white-space:pre}
+.heat-line b{width:28px;text-align:right;color:#526058;font-weight:400;flex:none}
+.heat-line.has{cursor:pointer}.heat-line.has:hover{outline:1px solid #a3372a}
