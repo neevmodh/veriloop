@@ -8,8 +8,8 @@ const button = cva(
   {
     variants: {
       variant: {
-        primary: "bg-brand text-white hover:bg-[#ff3a3e] shadow-[0_0_0_1px_rgb(255_255_255/.08)_inset]",
-        secondary: "bg-raised text-fg border border-line hover:border-line-strong hover:bg-[#1c1c25]",
+        primary: "bg-brand text-white hover:bg-[#193e30] shadow-[0_0_0_1px_rgb(255_255_255/.08)_inset]",
+        secondary: "bg-raised text-fg border border-line hover:border-line-strong hover:bg-brand-soft",
         ghost: "text-muted hover:text-fg hover:bg-raised",
         ok: "bg-ok-soft text-ok border border-ok/40 hover:bg-ok/20",
         danger: "bg-bad-soft text-bad border border-bad/40 hover:bg-bad/20",

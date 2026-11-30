@@ -30,9 +30,9 @@ export default function NewRun() {
 
   return (
     <div className="space-y-6">
-      <header>
+      <header className="work-heading">
         <h1 className="text-2xl font-bold tracking-tight">Generate a verified testbench</h1>
-        <p className="mt-1 max-w-2xl text-sm text-muted">Give VeriLoop a plain-English spec and the RTL. Agnes drafts the testbench, open-source tools grade it by injecting bugs, and you approve it.</p>
+        <p className="mt-1 max-w-2xl text-sm text-muted">Start with the specification and golden RTL. Review the generated tests against the faults they catch.</p>
       </header>
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">

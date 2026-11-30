@@ -7,13 +7,13 @@ import { pct } from "@/lib/utils";
 
 function Ring({ value, label, sub }: { value: number; label: string; sub: string }) {
   const r = 52, c = 2 * Math.PI * r;
-  const tone = value >= 0.9 ? "#34d399" : value >= 0.6 ? "#fbbf24" : "#fb7185";
+  const tone = value >= 0.9 ? "#467a58" : value >= 0.6 ? "#b87a36" : "#be5644";
   return (
     <div className="flex items-center gap-5">
       <svg width={128} height={128} viewBox="0 0 128 128" role="img" aria-label={`${label} ${pct(value)}`}>
-        <circle cx={64} cy={64} r={r} fill="none" stroke="#25252f" strokeWidth={11} />
+        <circle cx={64} cy={64} r={r} fill="none" stroke="#d2d8cc" strokeWidth={11} />
         <circle cx={64} cy={64} r={r} fill="none" stroke={tone} strokeWidth={11} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value)} transform="rotate(-90 64 64)" style={{ transition: "stroke-dashoffset .8s ease" }} />
-        <text x={64} y={72} textAnchor="middle" fontSize={28} fontWeight={700} fill="#ececf2">{pct(value)}</text>
+        <text x={64} y={72} textAnchor="middle" fontSize={28} fontWeight={700} fill="#223c30">{pct(value)}</text>
       </svg>
       <div><div className="text-sm font-semibold">{label}</div><div className="mt-1 max-w-48 text-xs text-muted">{sub}</div></div>
     </div>
@@ -53,13 +53,13 @@ export function Overview({ run }: { run: Run }) {
             <div className="h-48">
               <ResponsiveContainer>
                 <BarChart data={Object.values(cats)} margin={{ left: -20, right: 8 }}>
-                  <CartesianGrid stroke="#25252f" vertical={false} />
-                  <XAxis dataKey="cat" stroke="#9494a6" fontSize={11} tickLine={false} />
-                  <YAxis stroke="#9494a6" fontSize={11} allowDecimals={false} tickLine={false} axisLine={false} />
-                  <RTip contentStyle={{ background: "#16161d", border: "1px solid #34343f", borderRadius: 8, fontSize: 12 }} cursor={{ fill: "#ffffff08" }} />
+                  <CartesianGrid stroke="#d2d8cc" vertical={false} />
+                  <XAxis dataKey="cat" stroke="#566a60" fontSize={11} tickLine={false} />
+                  <YAxis stroke="#566a60" fontSize={11} allowDecimals={false} tickLine={false} axisLine={false} />
+                  <RTip contentStyle={{ background: "#fffef7", border: "1px solid #bdc9bb", borderRadius: 8, fontSize: 12 }} cursor={{ fill: "#ffffff08" }} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="caught" stackId="a" fill="#34d399" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="missed" stackId="a" fill="#fb7185" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="caught" stackId="a" fill="#467a58" radius={[0, 0, 0, 0]} />
+                  <Bar dataKey="missed" stackId="a" fill="#be5644" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -74,11 +74,11 @@ export function Overview({ run }: { run: Run }) {
               <div className="h-44">
                 <ResponsiveContainer>
                   <BarChart data={rounds} margin={{ left: -24, right: 4 }}>
-                    <CartesianGrid stroke="#25252f" vertical={false} />
-                    <XAxis dataKey="name" stroke="#9494a6" fontSize={10} tickLine={false} />
-                    <YAxis domain={[0, 100]} stroke="#9494a6" fontSize={10} tickLine={false} axisLine={false} unit="%" />
-                    <RTip contentStyle={{ background: "#16161d", border: "1px solid #34343f", borderRadius: 8, fontSize: 12 }} cursor={{ fill: "#ffffff08" }} />
-                    <Bar dataKey="rate" radius={[4, 4, 0, 0]}>{rounds.map((r, i) => <Cell key={i} fill={r.ok ? "#818cf8" : "#fb7185"} />)}</Bar>
+                    <CartesianGrid stroke="#d2d8cc" vertical={false} />
+                    <XAxis dataKey="name" stroke="#566a60" fontSize={10} tickLine={false} />
+                    <YAxis domain={[0, 100]} stroke="#566a60" fontSize={10} tickLine={false} axisLine={false} unit="%" />
+                    <RTip contentStyle={{ background: "#fffef7", border: "1px solid #bdc9bb", borderRadius: 8, fontSize: 12 }} cursor={{ fill: "#ffffff08" }} />
+                    <Bar dataKey="rate" radius={[4, 4, 0, 0]}>{rounds.map((r, i) => <Cell key={i} fill={r.ok ? "#6696a5" : "#be5644"} />)}</Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -126,7 +126,7 @@ const Stat = ({ k, v, tone }: { k: string; v: string; tone?: "ok" | "bad" }) => 
 );
 const Row = ({ icon: I, tone, t, d }: { icon: typeof Bot; tone: "brand" | "info" | "ok"; t: string; d: string }) => (
   <div className="flex gap-3">
-    <div className={`grid size-7 shrink-0 place-items-center rounded-lg ${tone === "brand" ? "bg-brand-soft text-[#ff8a8d]" : tone === "info" ? "bg-info-soft text-info" : "bg-ok-soft text-ok"}`}><I className="size-4" /></div>
+    <div className={`grid size-7 shrink-0 place-items-center rounded-lg ${tone === "brand" ? "bg-brand-soft text-brand" : tone === "info" ? "bg-info-soft text-info" : "bg-ok-soft text-ok"}`}><I className="size-4" /></div>
     <div><div className="font-semibold text-fg">{t}</div>{d}</div>
   </div>
 );

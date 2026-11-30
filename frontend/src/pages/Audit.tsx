@@ -31,10 +31,10 @@ export default function Audit() {
 
   return (
     <div className="space-y-6">
-      <header>
+      <header className="work-heading">
         <div className="flex items-center gap-3"><h1 className="text-2xl font-bold tracking-tight">Audit an existing testbench</h1><Badge tone="info">no AI · no API key</Badge></div>
         <p className="mt-1 max-w-3xl text-sm text-muted">
-          A passing testbench says nothing about whether it would catch a bug. VeriLoop injects one-line bugs into your RTL, proves which ones are observable, and reports exactly which ones your testbench misses, with the stimulus that would expose each.
+          Grade a cocotb testbench against observable RTL faults. Inspect each missed bug and replay the inputs that expose it.
         </p>
       </header>
       <Card>
