@@ -4,6 +4,7 @@ import { Activity } from "lucide-react";
 import { api } from "@/lib/api";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { CommandPalette } from "@/components/CommandPalette";
 
 const nav = [
   { to: "/", label: "Overview", end: true },
@@ -18,6 +19,7 @@ export default function Layout() {
   return (
     <div className="studio">
       <a className="skip" href="#workspace">Skip to workspace</a>
+      <CommandPalette/>
       <header className="mast">
         <Link to="/" className="wordmark"><Activity aria-hidden="true"/>VeriLoop</Link>
         <nav aria-label="Workspace">{nav.map(({to,label,end})=><NavLink key={to} to={to} end={end} className={({isActive})=>cn("navitem",isActive && "current")}>{label}</NavLink>)}</nav>

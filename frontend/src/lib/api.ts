@@ -25,6 +25,7 @@ export const api = {
     req<{ ok: boolean }>(`/api/runs/${id}/tests/${encodeURIComponent(test)}/decision`, { method: "POST", body: JSON.stringify({ decision, note: "" }) }),
   rescore: (id: string, source: string) => req<Score>(`/api/runs/${id}/rescore`, { method: "POST", body: JSON.stringify({ source }) }),
   suggest: (id: string) => req<{ source: string; lint: string[]; covered: number }>(`/api/runs/${id}/suggest`, { method: "POST" }),
+  rtl: (id: string) => req<{ rtl: string; spec: string }>(`/api/runs/${id}/rtl`),
   evalLatest: () => req<{ run: string | null; rows: EvalRow[]; report?: string }>("/api/eval/latest"),
   exportUrl: (id: string) => `/api/runs/${id}/export`,
 };
