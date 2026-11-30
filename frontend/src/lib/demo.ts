@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api, DEMO } from "./api";
 
 /** Keep only the helpers plus the first @cocotb.test(): a deliberately weak example. */
 export const weaken = (tb: string) => {
@@ -8,6 +8,7 @@ export const weaken = (tb: string) => {
 
 /** Guided demo: audit a deliberately weak counter testbench and return the new run id. */
 export async function startDemoAudit(): Promise<string> {
+  if (DEMO) { const r = (await api.runs()).find((x) => x.title === "counter-weak-demo"); if (r) return r.id; }
   const problems = await api.problems();
   const p = problems.find((x) => x.name === "counter") ?? problems[0];
   if (!p) throw new Error("No bundled problems available");

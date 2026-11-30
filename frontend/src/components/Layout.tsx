@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Activity } from "lucide-react";
-import { api } from "@/lib/api";
+import { api, DEMO } from "@/lib/api";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { CommandPalette } from "@/components/CommandPalette";
@@ -27,6 +27,7 @@ export default function Layout() {
         <div>{h && Object.entries(h.tools ?? {}).map(([t,ok])=><Badge key={t} tone={ok?"ok":"bad"}>{t}</Badge>)}<p>{h?.agnes_key_set ? h.model : "Agnes key unavailable"}</p></div></details>
       </header>
       <div>
+        {DEMO && <div className="border-b border-info/30 bg-info-soft px-6 py-2 text-xs text-info" role="note">Recorded read-only demo: these are real runs captured from the full app (Audit is deterministic; the Generate run used Agnes). Live Generate and Audit need the backend.</div>}
         {h?.offline_mode && (
           <div className="border-b border-warn/30 bg-warn-soft px-6 py-2 text-xs text-warn">
             Offline scripted mode: bundled problems replay hand-written testbenches. This is <b>not</b> Agnes output.
