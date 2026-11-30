@@ -42,7 +42,8 @@ function artwork(die: boolean) {
   return map;
 }
 
-export function mountChip(host: HTMLElement) {
+export function mountChip(host: HTMLElement, opts: { animate?: boolean } = {}) {
+  const animate = opts.animate ?? false;
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   renderer.toneMapping=T.ACESFilmicToneMapping;
@@ -88,15 +89,52 @@ export function mountChip(host: HTMLElement) {
   parts.castShadow=true;ends.castShadow=true;board.add(parts,ends);
   slab(frame,2.83,.15,.20,"#bc8c57",.91);slab(frame,2.72,.07,.30,"#333a36",.65);
   slab(die,2.58,.10,.385,"#bfb6a5",.93);surface(die,2.53,.436,textures[1],.79);
+  // Live verification overlay on the die: 8x8 cells flash red (bug injected) then green (caught).
+  const ov=document.createElement("canvas");ov.width=ov.height=256;const og=ov.getContext("2d")!;
+  const ovTex=new T.CanvasTexture(ov);ovTex.colorSpace=T.SRGBColorSpace;
+  const ovMat=new T.MeshBasicMaterial({map:ovTex,transparent:true,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false});
+  const ovMesh=new T.Mesh(new T.PlaneGeometry(2.53,2.53),ovMat);ovMesh.rotation.x=-Math.PI/2;ovMesh.position.y=.44;die.add(ovMesh);
+  const cells=Array.from({length:64},()=>({t:-1,caught:false}));
+  let nextBug=0;
+  function drawOverlay(now:number){
+    if(now>nextBug){const c=cells[Math.floor(Math.random()*64)];if(c.t<0){c.t=now;c.caught=false;}nextBug=now+420;}
+    og.clearRect(0,0,256,256);
+    cells.forEach((c,i)=>{if(c.t<0)return;const age=now-c.t;
+      if(age>700)c.caught=true;
+      if(age>2600){c.t=-1;return;}
+      const a=c.caught?Math.max(0,1-(age-700)/1900):Math.min(1,age/150);
+      og.fillStyle=c.caught?`rgba(70,255,150,${a*.75})`:`rgba(255,70,60,${a*(.55+.35*Math.sin(age/45))})`;
+      og.fillRect((i%8)*32+2,Math.floor(i/8)*32+2,28,28);});
+    ovTex.needsUpdate=true;
+  }
+  // Signal pulses travelling from the die edge out across the package routing.
+  const N=40, pulses=new T.InstancedMesh(new T.SphereGeometry(.035,8,8),new T.MeshBasicMaterial({color:"#8dffc0",toneMapped:false}),N);
+  const lane=Array.from({length:N},(_,i)=>({side:i%4,off:((i*0.37)%1-.5)*2.2,phase:Math.random()}));
+  const pm=new T.Object3D();
+  function drawPulses(now:number){
+    lane.forEach((l,i)=>{const t=(now/2200+l.phase)%1, r=1.32+t*.62, a=l.side*Math.PI/2;
+      const x=l.off*Math.cos(a)+r*Math.sin(a), z=r*Math.cos(a)-l.off*Math.sin(a);
+      pm.position.set(x,.145+spreadV*.0,z);pm.scale.setScalar(Math.sin(Math.PI*t)*1.1+.05);pm.updateMatrix();pulses.setMatrixAt(i,pm.matrix);});
+    pulses.instanceMatrix.needsUpdate=true;
+  }
+  board.add(pulses);
+  let spreadV=0;
   const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.38}));
   floor.rotation.x=-Math.PI/2;floor.position.y=-.23;floor.receiveShadow=true;scene.add(floor);
-  let spread=0, hoverX=0, hoverY=0, raf=0;
-  function paint(){raf=0;group.rotation.y=-.19+spread*.26+hoverX*.10;group.rotation.x=hoverY*.045;
-    frame.position.y=spread*.46;die.position.y=spread*1.06;renderer.render(scene,camera);}
+  const glow=new T.PointLight(0x7dffb0,0,4.5,2);glow.position.set(0,.9,0);die.add(glow);
+  let visible=true, spread=0, hoverX=0, hoverY=0, raf=0;
+  function paint(now=performance.now()){raf=0;spreadV=spread;
+    const idle=animate?Math.sin(now/3800)*.07:0;
+    group.rotation.y=-.19+spread*.26+hoverX*.10+idle;group.rotation.x=hoverY*.045;group.position.y=animate?Math.sin(now/1700)*.04:0;
+    if(animate){drawOverlay(now);drawPulses(now);}
+    glow.intensity=(animate?1.6+Math.sin(now/520)*.9:1.2)*(1+spread*1.4);
+    frame.position.y=spread*.46;die.position.y=spread*1.06;renderer.render(scene,camera);
+    if(animate&&visible)raf=requestAnimationFrame(paint);}
   function schedule(){if(!raf)raf=requestAnimationFrame(paint);}
   function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
     const half=Math.max(2.50,3.06*h/w);camera.top=half;camera.bottom=-half;camera.left=-half*w/h;camera.right=-camera.left;camera.updateProjectionMatrix();renderer.setSize(w,h);schedule();}
+  const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)schedule();});io.observe(host);
   const resize=new ResizeObserver(size);resize.observe(host);host.appendChild(renderer.domElement);size();paint();
   return {update(s:number,x:number,y:number){spread=s;hoverX=x;hoverY=y;schedule();},
-    dispose(){resize.disconnect();cancelAnimationFrame(raf);scene.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();o.material.dispose();}});textures.forEach(t=>t.dispose());env.dispose();key.shadow.dispose();renderer.dispose();renderer.domElement.remove();}};
+    dispose(){io.disconnect();glow.dispose();ovTex.dispose();ovMat.dispose();cancelAnimationFrame(raf);scene.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();o.material.dispose();}});textures.forEach(t=>t.dispose());env.dispose();key.shadow.dispose();renderer.dispose();renderer.domElement.remove();}};
 }
